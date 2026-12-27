@@ -146,11 +146,11 @@ export const PROJECTS: ProjectItem[] = [
     metric: '48/48 tests',
     image: '/img/civicweb.webp',
     imageAlt: {
-      en: 'CivicMetric 100% client-side web audit calculator interface',
-      id: 'Antarmuka kalkulator web audit CivicMetric 100% lokal di browser',
+      en: 'CivicMetric v0.4.0 btop++-style terminal audit dashboard over 38 Indonesian provinces',
+      id: 'Dashboard audit terminal bergaya btop++ CivicMetric v0.4.0 untuk 38 provinsi Indonesia',
     },
     imageFit: 'cover',
-    imageBg: 'light',
+    imageBg: 'dark',
     summary: {
       en: 'Published Python library, CLI, and stdio JSON-RPC 2.0 MCP server with zero external runtime dependencies. Covers Benford Law and HHI procurement checks, bid-rotation screening, Panel DiD with parallel-trends checks, and conflict-of-interest graph screening.',
       id: 'Library Python, CLI, dan server MCP stdio JSON-RPC 2.0 tanpa dependensi eksternal yang dirilis di PyPI. Mencakup cek Benford dan HHI pengadaan, deteksi rotasi tender, Panel DiD, serta skrining graf benturan kepentingan.',
