@@ -17,7 +17,7 @@ const app = document.querySelector<HTMLDivElement>('#app')!;
 
 let lang: Lang = 'en';
 let category: Category = 'all';
-let selectedId = 'mhgs';
+let selectedId = 'mabc';
 let showSecondary = false;
 let mobileModalOpen = false;
 
@@ -86,9 +86,11 @@ function renderPreviewHtml(item: SelectableItem): string {
         `<a class="link-action" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label[lang])}</a>`
     )
     .join('');
+  const primaryToggle = isProj && item.data.togglePrimaryLabel ? item.data.togglePrimaryLabel[lang] : UI.toggleEquity[lang];
+  const secondaryToggle = isProj && item.data.toggleSecondaryLabel ? item.data.toggleSecondaryLabel[lang] : UI.togglePbo[lang];
   const altBtn = hasSecondary
     ? `<button type="button" class="alt-toggle" data-alt-toggle>${escapeHtml(
-        showSecondary ? UI.toggleEquity[lang] : UI.togglePbo[lang]
+        showSecondary ? primaryToggle : secondaryToggle
       )}</button>`
     : '';
 

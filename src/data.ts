@@ -26,6 +26,8 @@ export interface ProjectItem {
   links: LinkItem[];
   secondaryImage?: string;
   secondaryCaption?: BiText;
+  togglePrimaryLabel?: BiText;
+  toggleSecondaryLabel?: BiText;
 }
 
 export interface ExpItem {
@@ -97,6 +99,92 @@ export const UI = {
 };
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'mabc',
+    category: 'quant',
+    title: {
+      en: 'Hard to Fool Across Assets (MABC)',
+      id: 'Hard to Fool Across Assets (MABC)',
+    },
+    short: {
+      en: 'Gold+Crypto orthogonality, dynamic sizing & real-lot audit',
+      id: 'Ortogonalitas Gold+Crypto, sizing dinamis & audit lot riil',
+    },
+    metric: '1.095B ticks',
+    image: '/img/mabc.webp',
+    imageAlt: {
+      en: '7-year MABC multi-asset equity and drawdown versus passive 50/50 Gold and Crypto',
+      id: 'Kurva ekuitas dan drawdown 7 tahun MABC dibanding 50/50 pasif Emas dan Kripto',
+    },
+    imageFit: 'contain',
+    imageBg: 'light',
+    secondaryImage: '/img/mabc-trap.webp',
+    secondaryCaption: {
+      en: 'Double volatility-scaling trap (MM1/MM2/MM4) vs. Conviction Breadth sizing (MM3: +2.33 vs. +0.94 base Sharpe across 9/9 neighbors)',
+      id: 'Jebakan double vol-scaling (MM1/MM2/MM4) vs. Conviction Breadth (MM3: Sharpe +2,33 vs. +0,94 di 9/9 tetangga parameter)',
+    },
+    togglePrimaryLabel: {
+      en: 'View 7Y blend equity',
+      id: 'Lihat ekuitas 7 thn',
+    },
+    toggleSecondaryLabel: {
+      en: 'View Vol-Scaling Trap',
+      id: 'Lihat jebakan Vol-Scaling',
+    },
+    summary: {
+      en: 'Series No. 3 monograph integrating systematic Gold (309.4M ticks) and Crypto (785.6M ticks) across 1.095 billion real bid-ask ticks (daily corr +0.085). Proves why textbook vol/Kelly overlays invert risk on already vol-targeted sleeves while causal Conviction Sizing (MM3) reaches Sharpe +1.72 (+13.69% CAGR, -7.2% MaxDD, Calmar 1.89, 99.8% 3Y win rate) and maps real-lot quantization from $2.5k to $100k.',
+      id: 'Monograf Seri No. 3 yang menggabungkan Emas sistematis (309,4 juta tick) dan Kripto (785,6 juta tick) pada 1,095 miliar tick riil (korelasi harian +0,085). Membuktikan jebakan double vol-scaling sementara Conviction Sizing (MM3) mencapai Sharpe +1,72 (CAGR +13,69%, MaxDD -7,2%, Calmar 1,89, 99,8% peluang menang 3 thn) beserta audit lot riil $2,5k-$100k.',
+    },
+    stack: ['Python', 'Numba', 'Multi-Asset', 'Dynamic Sizing', 'Real-Lot Audit', '5-Gate Seal'],
+    links: [
+      { label: { en: 'GitHub Dossier', id: 'Dossier GitHub' }, url: 'https://github.com/stim-blip/mabc-research' },
+      { label: { en: 'Free 2-Page Sample', id: 'Sampel 2 Hal Gratis' }, url: 'https://github.com/stim-blip/mabc-research/blob/main/MABC_Free_Sample_2Pages.pdf' },
+      { label: { en: 'Full Monograph ($29)', id: 'Monograf Penuh ($29)' }, url: 'https://pribonezz.gumroad.com/l/hard-to-fool-multi-asset' },
+    ],
+  },
+  {
+    id: 'mpcs',
+    category: 'quant',
+    title: {
+      en: 'Hard to Fool in Crypto (MPCS)',
+      id: 'Hard to Fool in Crypto (MPCS)',
+    },
+    short: {
+      en: '51-trial audit across 785M ticks & -53% BTC holdout',
+      id: 'Audit 51 hipotesis pada 785 jt tick & holdout BTC -53%',
+    },
+    metric: '785.6M ticks',
+    image: '/img/mpcs.webp',
+    imageAlt: {
+      en: '7-year MPCS real-tick crypto equity and drawdown versus passive 50/50 BTC/ETH',
+      id: 'Kurva ekuitas dan drawdown 7 tahun MPCS dibanding 50/50 pasif BTC/ETH',
+    },
+    imageFit: 'contain',
+    imageBg: 'light',
+    secondaryImage: '/img/mpcs-pbo.webp',
+    secondaryCaption: {
+      en: 'Five-Gate Overfitting Audit across N = 51 trials (DSR 0.9992, CSCV PBO 31.3%, Hansen SPA p=0.006, honest Gate 5 regime warning)',
+      id: 'Audit Overfitting 5-Gate pada N = 51 hipotesis (DSR 0,9992, CSCV PBO 31,3%, Hansen SPA p=0,006, peringatan jujur Gate 5)',
+    },
+    togglePrimaryLabel: {
+      en: 'View 7Y crypto equity',
+      id: 'Lihat ekuitas kripto 7 thn',
+    },
+    toggleSecondaryLabel: {
+      en: 'View 5-Gate PBO audit',
+      id: 'Lihat audit PBO 5-Gate',
+    },
+    summary: {
+      en: 'Series No. 2 monograph auditing 51 pre-registered crypto hypotheses across 785.64 million raw bid-ask ticks (2020-2026) and an untouched 17-month holdout with a -53.1% Bitcoin drawdown. Documents 25 eliminated hypotheses, mid-cap liquidity breakdown (48.3 bps median spreads), and a real-tick BTC/ETH hybrid posting Sharpe +1.45 (+16.42% CAGR, -15.1% MaxDD vs. -76.3% B&H, 2x spread +1.38).',
+      id: 'Monograf Seri No. 2 yang mengaudit 51 hipotesis kripto pada 785,64 juta tick bid-ask riil (2020-2026) dan holdout 17 bulan tanpa sentuh dengan drawdown Bitcoin -53,1%. Mendokumentasikan 25 hipotesis gagal, rusaknya likuiditas altcoin mid-cap, serta hybrid BTC/ETH dengan Sharpe +1,45 (CAGR +16,42%, MaxDD -15,1% vs. -76,3% B&H, stres 2x spread +1,38).',
+    },
+    stack: ['Python', 'Numba', 'Microstructure', 'DSR / PBO / SPA', 'M1 Fill Audit', 'Monte Carlo'],
+    links: [
+      { label: { en: 'GitHub Dossier', id: 'Dossier GitHub' }, url: 'https://github.com/stim-blip/mpcs-research' },
+      { label: { en: 'Free 2-Page Sample', id: 'Sampel 2 Hal Gratis' }, url: 'https://github.com/stim-blip/mpcs-research/blob/main/MPCS_Free_Sample_2Pages.pdf' },
+      { label: { en: 'Full Monograph ($29)', id: 'Monograf Penuh ($29)' }, url: 'https://pribonezz.gumroad.com/l/hard-to-fool-crypto' },
+    ],
+  },
   {
     id: 'mhgs',
     category: 'quant',
@@ -347,8 +435,8 @@ export const EXPERIENCE: ExpItem[] = [
     },
     period: { en: '2024 - Now', id: '2024 - Kini' },
     detail: {
-      en: 'Built and shipped MHGS (52-trial gold research monograph over 309.4M ticks), CivicMetric v0.4.0 (PyPI + MCP server, IDR 1,365.10T APBD audit), PPI macro nowcasting (R² 0.617), local AI tools, and offline-first Android/desktop software.',
-      id: 'Merancang dan merilis MHGS (monograf 52 hipotesis emas atas 309,4 juta tick), CivicMetric v0.4.0 (PyPI + MCP server, audit APBD Rp1.365,10T), model PPI (R² 0,617), tool AI lokal, serta aplikasi Android/desktop offline-first.',
+      en: 'Built and shipped the Hard to Fool Quantitative Research Trilogy (MHGS Gold, MPCS Crypto, MABC Multi-Asset: 112 pre-registered trials across 1.095B real ticks), CivicMetric v0.4.0 (PyPI + MCP server, IDR 1,365.10T APBD audit), PPI macro nowcasting (R² 0.617), local AI tools, and offline-first Android/desktop software.',
+      id: 'Merancang dan merilis Trilogi Riset Kuantitatif Hard to Fool (MHGS Emas, MPCS Kripto, MABC Multi-Aset: 112 hipotesis pada 1,095 miliar tick riil), CivicMetric v0.4.0 (PyPI + MCP server, audit APBD Rp1.365,10T), model PPI (R² 0,617), tool AI lokal, serta aplikasi Android/desktop offline-first.',
     },
     image: '/img/banner.webp',
     imageFit: 'cover',
@@ -356,7 +444,7 @@ export const EXPERIENCE: ExpItem[] = [
     stack: ['Python', 'Rust', 'C++', 'Kotlin', 'Econometrics', 'MCP'],
     links: [
       { label: { en: 'GitHub', id: 'GitHub' }, url: 'https://github.com/stim-blip' },
-      { label: { en: 'MHGS Monograph', id: 'Monograf MHGS' }, url: 'https://pribonezz.gumroad.com/l/hard-to-fool-gold' },
+      { label: { en: 'Research Trilogy', id: 'Trilogi Riset' }, url: 'https://pribonezz.gumroad.com' },
     ],
   },
   {
@@ -433,7 +521,7 @@ export const STACK_GROUPS = [
 export const ELSEWHERE = [
   { label: 'GitHub', handle: 'stim-blip', url: 'https://github.com/stim-blip' },
   { label: 'LinkedIn', handle: 'muhammad-nizar-dev', url: 'https://www.linkedin.com/in/muhammad-nizar-dev/' },
-  { label: 'Gumroad', handle: 'hard-to-fool-gold', url: 'https://pribonezz.gumroad.com/l/hard-to-fool-gold' },
+  { label: 'Gumroad', handle: 'pribonezz.gumroad.com', url: 'https://pribonezz.gumroad.com' },
   { label: 'PyPI', handle: 'civicmetric', url: 'https://pypi.org/project/civicmetric/' },
   { label: 'Email', handle: 'pribonezzprisai@gmail.com', url: 'mailto:pribonezzprisai@gmail.com' },
 ];
