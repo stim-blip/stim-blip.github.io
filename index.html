@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muhammad Nizar | Quantitative Systems, AI & Software</title>
+    <meta
+      name="description"
+      content="Portfolio of Muhammad Nizar: quantitative research systems (MHGS, 309.4M ticks), public fiscal econometrics (CivicMetric, IDR 1,365.10T APBD audit), local AI/MCP tools, native Android/desktop apps, audio synthesis, and games."
+    />
+    <meta property="og:title" content="Muhammad Nizar | Quantitative Systems, AI & Software" />
+    <meta
+      property="og:description"
+      content="Empirical quantitative research, applied econometrics, AI/MCP tooling, offline-first apps, audio engines, and games."
+    />
+    <meta property="og:image" content="https://stim-blip.github.io/img/banner.webp" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/webp" href="/img/avatar.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('nizar_theme');
+          if (t === 'dark' || t === 'light') {
+            document.documentElement.setAttribute('data-theme', t);
+          } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
