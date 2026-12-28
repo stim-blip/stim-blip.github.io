@@ -1,4 +1,5 @@
 export type Lang = 'en' | 'id';
+export type MobileTab = 'overview' | 'research' | 'systems' | 'info';
 
 export interface BiText {
   en: string;
@@ -18,6 +19,7 @@ export interface MetricPair {
 export interface ResearchStudy {
   id: string;
   tab: BiText;
+  shortMetric: string;
   title: BiText;
   period: string;
   status: BiText;
@@ -65,10 +67,12 @@ export const UI = {
     id: 'Saya menguji strategi trading sistematis pada data tick bid-ask riil, membangun library audit fiskal di Python, serta menulis software hemat memori di Rust, Kotlin, dan C++ untuk laptop 5,6 GB RAM.',
   },
   nav: {
+    overview: { en: 'Overview', id: 'Ringkasan' },
     research: { en: 'Research', id: 'Riset' },
     systems: { en: 'Systems', id: 'Sistem' },
-    experience: { en: 'Experience', id: 'Pengalaman' },
+    experience: { en: 'Background', id: 'Pengalaman' },
     contact: { en: 'Contact', id: 'Kontak' },
+    info: { en: 'Info', id: 'Info' },
   },
   headings: {
     research: { en: 'Quantitative Research', id: 'Riset Kuantitatif' },
@@ -80,21 +84,33 @@ export const UI = {
     experience: { en: 'Background', id: 'Pengalaman' },
     stack: { en: 'Tools', id: 'Perangkat' },
     contact: { en: 'Links', id: 'Tautan' },
+    featured: { en: 'Latest Study', id: 'Riset Terbaru' },
+    openAllResearch: { en: 'Inspect all 4 studies', id: 'Buka semua 4 riset' },
+    openAllSystems: { en: 'Browse all 7 systems', id: 'Lihat semua 7 sistem' },
   },
   zoomHint: { en: 'Click figure to enlarge', id: 'Klik grafik untuk memperbesar' },
+  tapZoomHint: { en: 'Tap figure to zoom', id: 'Ketuk grafik untuk zoom' },
   close: { en: 'Close', id: 'Tutup' },
-  showDetails: { en: 'Details', id: 'Detail' },
-  hideDetails: { en: 'Hide', id: 'Tutup' },
+  showDetails: { en: 'Open', id: 'Buka' },
+  hideDetails: { en: 'Close', id: 'Tutup' },
   footer: {
-    en: 'Static TypeScript and Vite. No analytics or third-party trackers.',
-    id: 'TypeScript statis dan Vite. Tanpa analitik atau pelacak pihak ketiga.',
+    en: 'Static TypeScript & Vite. No analytics or third-party trackers.',
+    id: 'TypeScript statis & Vite. Tanpa analitik atau pelacak pihak ketiga.',
   },
 };
+
+export const SCOPE_LEDGER: MetricPair[] = [
+  { value: '1.38B', label: { en: 'Real bid-ask ticks audited', id: 'Tick bid-ask riil teraudit' } },
+  { value: '166', label: { en: 'Pre-registered hypotheses', id: 'Hipotesis teraudit' } },
+  { value: 'IDR 1,365T', label: { en: '38-province APBD audited', id: 'APBD 38 provinsi teraudit' } },
+  { value: '5.6 GB', label: { en: 'Target local RAM budget', id: 'Target RAM laptop lokal' } },
+];
 
 export const RESEARCH: ResearchStudy[] = [
   {
     id: 'mabc',
     tab: { en: 'Multi-Asset (MABC)', id: 'Multi-Aset (MABC)' },
+    shortMetric: '+1.72 SR · -7.2% DD',
     title: {
       en: 'Hard to Fool Across Asset Classes: Orthogonality, Dynamic Sizing & Real Lots',
       id: 'Hard to Fool Across Asset Classes: Ortogonalitas, Sizing Dinamis & Lot Riil',
@@ -136,6 +152,7 @@ export const RESEARCH: ResearchStudy[] = [
   {
     id: 'mhgs',
     tab: { en: 'Gold (MHGS v1.1)', id: 'Emas (MHGS v1.1)' },
+    shortMetric: '+1.24 SR · 17.5% PBO',
     title: {
       en: 'Hard to Fool in Gold: 52 Hypotheses Across 17 Years and 394 Million Ticks',
       id: 'Hard to Fool in Gold: Audit 52 Hipotesis pada 17 Tahun dan 394 Juta Tick',
@@ -177,6 +194,7 @@ export const RESEARCH: ResearchStudy[] = [
   {
     id: 'mpcs',
     tab: { en: 'Crypto (MPCS)', id: 'Kripto (MPCS)' },
+    shortMetric: '+1.45 SR · 31.3% PBO',
     title: {
       en: 'Hard to Fool in Crypto: 51 Hypotheses Across 785M Real Ticks & a -53% Holdout',
       id: 'Hard to Fool in Crypto: Audit 51 Hipotesis pada 785 Juta Tick & Holdout -53%',
@@ -218,6 +236,7 @@ export const RESEARCH: ResearchStudy[] = [
   {
     id: 'fx-audit',
     tab: { en: 'G10 FX Audit', id: 'Audit G10 FX' },
+    shortMetric: '0/54 · 207.4M ticks',
     title: {
       en: 'Why 54 G10 FX Strategies Failed Retail Execution (207M Ticks & Close-Time Mirages)',
       id: 'Kenapa 54 Strategi G10 FX Gagal di Eksekusi Retail (207 Juta Tick & Jebakan Jam Tutup)',
@@ -241,7 +260,7 @@ export const RESEARCH: ResearchStudy[] = [
     },
     summary: {
       en: 'Built a primary-source G10 macro warehouse directly from six central banks (US Treasury, ECB, BoE, MoF Japan, BoC, SNB), OECD SDMX (3M/10Y/CPI/CLI), and CFTC TFF futures positioning, then tested 42 daily macro and 12 zero-swap intraday fixing strategies across 207.4 million real EURUSD and USDJPY ticks. None cleared the incremental bar over Gold + Crypto. Keeping and publishing clean negative results prevented deploying a structurally swap-negative asset class.',
-      id: 'Membangun warehouse makro G10 langsung dari enam bank sentral (US Treasury, ECB, BoE, MoF Jepang, BoC, SNB), OECD SDMX, dan CFTC TFF futures, lalu menguji 42 strategi makro harian dan 12 strategi intraday zero-swap pada 207,4 juta tick riil EURUSD/USDJPY. Tidak satu pun menembus standar MABC — hasil negatif ini mencegah pengerahan modal ke kelas aset yang secara struktural tergerus swap asimetris.',
+      id: 'Membangun warehouse makro G10 langsung dari enam bank sentral (US Treasury, ECB, BoE, MoF Jepang, BoC, SNB), OECD SDMX, dan CFTC TFF futures, lalu menguji 42 strategi makro harian dan 12 strategi intraday zero-swap pada 207,4 juta tick riil EURUSD/USDJPY. Tidak satu pun menembus standar MABC. Hasil negatif ini mencegah pengerahan modal ke kelas aset yang secara struktural tergerus swap asimetris.',
     },
     links: [
       { label: { en: 'GitHub Profile', id: 'Profil GitHub' }, url: 'https://github.com/stim-blip' },
