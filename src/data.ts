@@ -176,14 +176,14 @@ export const RESEARCH: ResearchStudy[] = [
     },
     secondaryImage: '/img/mhgs-pbo.webp',
     secondaryCaption: {
-      en: 'Figure 4. CSCV PBO logit distribution across 924 splits: 17Y LFT (16.1% PASS), initial 7Y Hybrid (52.6% flagged), and v1.1 11Y Hybrid across 394.4M ticks (17.5% PASS).',
-      id: 'Gambar 4. Distribusi logit CSCV PBO di 924 split: LFT 17T (16,1% LOLOS), Hybrid 7T awal (52,6% ditandai), dan Hybrid 11T v1.1 pada 394,4 jt tick (17,5% LOLOS).',
+      en: 'Figure 4. CSCV PBO logit distributions across 924 splits: 17-year MHGS LFT core (16.1% PASS) and 11-year MHGS Hybrid across 394.4M ticks (17.5% PASS).',
+      id: 'Gambar 4. Distribusi logit CSCV PBO di 924 split: inti MHGS LFT 17 tahun (16,1% LOLOS) dan MHGS Hybrid 11 tahun pada 394,4 jt tick (17,5% LOLOS).',
     },
     togglePrimaryLabel: { en: '17Y equity curve', id: 'Ekuitas 17 thn' },
-    toggleSecondaryLabel: { en: '3-panel CSCV PBO', id: 'Audit PBO 3-panel' },
+    toggleSecondaryLabel: { en: 'CSCV PBO audit', id: 'Audit CSCV PBO' },
     summary: {
-      en: 'Audits 52 pre-registered gold hypotheses using a Rust binary tick parser, a Numba tick broker simulator, and a causal five-module Python core (10/10 causality tests). All 5 intraday breakouts failed under real spreads and gap slippage. Across 20 purged OOS quarters, L2 logistic regression (+0.76) and random forests (+0.60) lost to a single dimensionless spread-to-ATR filter (+0.99). In v1.1, adding 4 untouched years (2016–2019, 85.0M ticks) confirmed that unfiltered intraday trades lost -13.0% across 605 fills while the frozen filter blocked all 605 automatically, dropping Hybrid PBO from 52.6% to 17.5% (11/11 positive years).',
-      id: 'Mengaudit 52 hipotesis emas memakai parser tick Rust, simulator Numba, dan engine Python lima modul (10/10 tes kausalitas). Seluruh 5 aturan intraday breakout gagal kena spread dan gap slippage. Di 20 kuartal walk-forward, regresi L2 (+0,76) dan random forest (+0,60) kalah dari satu baris filter spread/ATR (+0,99). Di v1.1, tambahan 4 tahun perawan (2016–2019, 85 jt tick) membuktikan filter itu otomatis memblokir 605/605 trade rugi (-13,0%) dan menurunkan PBO Hybrid dari 52,6% ke 17,5% (11/11 tahun positif).',
+      en: 'Audits 52 pre-registered gold hypotheses using a Rust binary tick parser, a Numba tick broker simulator, and a causal five-module Python core (10/10 causality tests). All 5 intraday breakouts failed under real spreads and gap slippage. Across 20 purged OOS quarters, L2 logistic regression (+0.76) and random forests (+0.60) lost to a single dimensionless spread-to-ATR filter (+0.99). In v1.1, adding 4 untouched years (2016–2019, 85.0M ticks) confirmed that unfiltered intraday trades lost -13.0% across 605 fills while the frozen filter blocked all 605 automatically, clearing all 5 overfitting gates at 17.5% CSCV PBO (11/11 positive years).',
+      id: 'Mengaudit 52 hipotesis emas memakai parser tick Rust, simulator Numba, dan engine Python lima modul (10/10 tes kausalitas). Seluruh 5 aturan intraday breakout gagal kena spread dan gap slippage. Di 20 kuartal walk-forward, regresi L2 (+0,76) dan random forest (+0,60) kalah dari satu baris filter spread/ATR (+0,99). Di v1.1, tambahan 4 tahun perawan (2016–2019, 85 jt tick) membuktikan filter itu otomatis memblokir 605/605 trade rugi (-13,0%) dan meloloskan seluruh 5 gate audit dengan CSCV PBO 17,5% (11/11 tahun positif).',
     },
     links: [
       { label: { en: 'GitHub Dossier', id: 'Dossier GitHub' }, url: 'https://github.com/stim-blip/mhgs-research' },
