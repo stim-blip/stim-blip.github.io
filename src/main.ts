@@ -2,30 +2,26 @@ import './style.css';
 import {
   ELSEWHERE,
   EXPERIENCE,
-  PROJECTS,
+  RESEARCH,
   STACK_GROUPS,
+  SYSTEMS,
   UI,
-  type Category,
-  type ExpItem,
   type Lang,
-  type ProjectItem,
 } from './data';
-
-type SelectableItem = { kind: 'project'; data: ProjectItem } | { kind: 'exp'; data: ExpItem };
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 
 let lang: Lang = 'en';
-let category: Category = 'all';
-let selectedId = 'mabc';
+let activeStudyId = 'mabc';
 let showSecondary = false;
-let mobileModalOpen = false;
+let openSystemId: string | null = 'civicmetric';
+let lightbox: { src: string; caption: string } | null = null;
 
 try {
   const savedLang = localStorage.getItem('nizar_lang');
   if (savedLang === 'en' || savedLang === 'id') lang = savedLang;
 } catch {
-  // ignore storage errors
+  // ignore
 }
 
 function getTheme(): 'light' | 'dark' {
@@ -40,310 +36,301 @@ function setTheme(theme: 'light' | 'dark') {
     // ignore
   }
   const btn = document.querySelector<HTMLButtonElement>('#theme-toggle');
-  if (btn) btn.innerHTML = themeIcon(theme);
+  if (btn) btn.textContent = theme === 'dark' ? 'light' : 'dark';
 }
 
-function themeIcon(theme: 'light' | 'dark'): string {
-  if (theme === 'dark') {
-    return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
-  }
-  return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
-}
-
-function findItem(id: string): SelectableItem {
-  const proj = PROJECTS.find((p) => p.id === id);
-  if (proj) return { kind: 'project', data: proj };
-  const exp = EXPERIENCE.find((e) => e.id === id);
-  if (exp) return { kind: 'exp', data: exp };
-  return { kind: 'project', data: PROJECTS[0] };
-}
-
-function escapeHtml(text: string): string {
-  return text
+function esc(s: string): string {
+  return s
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 }
 
-function renderPreviewHtml(item: SelectableItem): string {
-  const isProj = item.kind === 'project';
-  const title = isProj ? item.data.title[lang] : `${item.data.org}`;
-  const metric = isProj ? item.data.metric : item.data.period[lang];
-  const summary = isProj ? item.data.summary[lang] : `${item.data.role[lang]}: ${item.data.detail[lang]}`;
-  const hasSecondary = isProj && Boolean(item.data.secondaryImage);
-  const imgSrc = hasSecondary && showSecondary ? item.data.secondaryImage! : item.data.image;
-  const imgAlt = isProj ? item.data.imageAlt[lang] : `${item.data.org} visual`;
-  const caption =
-    hasSecondary && showSecondary && item.data.secondaryCaption ? item.data.secondaryCaption[lang] : '';
-  const fitClass = item.data.imageFit === 'contain' ? 'fit-contain' : '';
-  const bgClass = item.data.imageBg === 'dark' ? 'is-dark' : '';
+function renderStudy(): string {
+  const st = RESEARCH.find((r) => r.id === activeStudyId) ?? RESEARCH[0];
+  const hasSec = Boolean(st.secondaryImage);
+  const imgSrc = hasSec && showSecondary ? st.secondaryImage! : st.image;
+  const caption = hasSec && showSecondary && st.secondaryCaption ? st.secondaryCaption[lang] : st.imageCaption[lang];
 
-  const tags = item.data.stack.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
-  const links = item.data.links
+  const metricsHtml = st.metrics
     .map(
-      (l) =>
-        `<a class="link-action" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label[lang])}</a>`
+      (m) => `
+      <div class="metric-cell">
+        <span class="metric-label">${esc(m.label[lang])}</span>
+        <span class="metric-value">${esc(m.value)}</span>
+      </div>`
     )
     .join('');
-  const primaryToggle = isProj && item.data.togglePrimaryLabel ? item.data.togglePrimaryLabel[lang] : UI.toggleEquity[lang];
-  const secondaryToggle = isProj && item.data.toggleSecondaryLabel ? item.data.toggleSecondaryLabel[lang] : UI.togglePbo[lang];
-  const altBtn = hasSecondary
-    ? `<button type="button" class="alt-toggle" data-alt-toggle>${escapeHtml(
-        showSecondary ? primaryToggle : secondaryToggle
-      )}</button>`
+
+  const switchHtml = hasSec
+    ? `<div class="figure-switch" role="group" aria-label="Figure view">
+        <button type="button" class="fig-btn ${!showSecondary ? 'active' : ''}" data-fig-mode="primary">${esc(st.togglePrimaryLabel?.[lang] ?? 'Primary')}</button>
+        <button type="button" class="fig-btn ${showSecondary ? 'active' : ''}" data-fig-mode="secondary">${esc(st.toggleSecondaryLabel?.[lang] ?? 'Audit')}</button>
+      </div>`
     : '';
 
-  return `
-    <div class="preview-stage ${fitClass} ${bgClass}">
-      <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(imgAlt)}" loading="eager" />
-    </div>
-    <div class="preview-body">
-      <div class="preview-meta">
-        <h2 class="preview-title">${escapeHtml(title)}</h2>
-        <span class="preview-metric">${escapeHtml(metric)}</span>
-      </div>
-      ${caption ? `<p class="preview-caption">${escapeHtml(caption)}</p>` : ''}
-      <p class="preview-summary">${escapeHtml(summary)}</p>
-      <div class="preview-stack">${tags}${altBtn}</div>
-      <div class="preview-actions">${links}</div>
-    </div>
-  `;
-}
-
-function updatePreviewOnly() {
-  const item = findItem(selectedId);
-  const html = renderPreviewHtml(item);
-  const desktop = document.querySelector<HTMLDivElement>('#preview-desktop');
-  if (desktop) desktop.innerHTML = html;
-  const mobileContent = document.querySelector<HTMLDivElement>('#preview-mobile-body');
-  if (mobileContent) mobileContent.innerHTML = html;
-
-  document.querySelectorAll<HTMLButtonElement>('[data-item-id]').forEach((el) => {
-    const active = el.dataset.itemId === selectedId;
-    el.classList.toggle('is-selected', active);
-    el.setAttribute('aria-pressed', active ? 'true' : 'false');
-  });
-
-  bindAltToggle();
-}
-
-function bindAltToggle() {
-  document.querySelectorAll<HTMLButtonElement>('[data-alt-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      showSecondary = !showSecondary;
-      updatePreviewOnly();
-    });
-  });
-}
-
-function renderSection(cat: Exclude<Category, 'all'>): string {
-  const items = PROJECTS.filter((p) => p.category === cat);
-  if (!items.length) return '';
-  if (category !== 'all' && category !== cat) return '';
-
-  const rows = items
+  const linksHtml = st.links
     .map(
-      (p) => `
-      <button type="button" class="row ${selectedId === p.id ? 'is-selected' : ''}" data-item-id="${p.id}" aria-pressed="${selectedId === p.id}">
-        <span class="row-main">
-          <span class="row-title">${escapeHtml(p.title[lang])}</span>
-          <span class="row-short">${escapeHtml(p.short[lang])}</span>
-        </span>
-        <span class="row-metric">${escapeHtml(p.metric)}</span>
-      </button>`
+      (l) =>
+        `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label[lang])}</a>`
     )
     .join('');
 
   return `
-    <section class="ledger-section">
-      <div class="section-label">${escapeHtml(UI.sections[cat][lang])}</div>
-      <div class="rows">${rows}</div>
-    </section>
+    <div class="study-header">
+      <h3 class="study-title">${esc(st.title[lang])}</h3>
+      <span class="study-meta">${esc(st.period)}</span>
+    </div>
+    <div class="metric-strip">${metricsHtml}</div>
+    <figure class="exhibit-figure">
+      <div class="exhibit-stage" data-zoom-src="${esc(imgSrc)}" data-zoom-cap="${esc(caption)}" title="${esc(UI.zoomHint[lang])}">
+        <img src="${esc(imgSrc)}" alt="${esc(st.imageAlt[lang])}" loading="eager" />
+      </div>
+      <figcaption class="exhibit-bar">
+        <span class="exhibit-caption">${esc(caption)}</span>
+        ${switchHtml}
+      </figcaption>
+    </figure>
+    <p class="study-summary">${esc(st.summary[lang])}</p>
+    <div class="study-links">
+      ${linksHtml}
+      <span class="study-status">${esc(st.status[lang])}</span>
+    </div>
   `;
+}
+
+function renderSystems(): string {
+  return SYSTEMS.map((sys) => {
+    const isOpen = openSystemId === sys.id;
+    const links = sys.links
+      .map(
+        (l) =>
+          `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label[lang])}</a>`
+      )
+      .join('');
+    return `
+      <div class="ledger-item">
+        <button type="button" class="ledger-row" data-sys-toggle="${sys.id}" aria-expanded="${isOpen}">
+          <span class="sys-name">${esc(sys.name)}</span>
+          <span class="sys-summary">${esc(sys.summary[lang])}</span>
+          <span class="sys-metric">${esc(sys.metric)}</span>
+          <span class="sys-toggle">${esc(isOpen ? UI.hideDetails[lang] : UI.showDetails[lang])}</span>
+        </button>
+        ${
+          isOpen
+            ? `<div class="ledger-drawer">
+                <div class="drawer-text">
+                  <p>${esc(sys.detail[lang])}</p>
+                  <div class="drawer-stack">${esc(sys.stack)}</div>
+                  <div class="drawer-links">${links}</div>
+                </div>
+                <div class="drawer-thumb ${sys.imageBg === 'dark' ? 'is-dark' : ''}" data-zoom-src="${esc(sys.image)}" data-zoom-cap="${esc(sys.name + ' — ' + sys.domain[lang])}">
+                  <img src="${esc(sys.image)}" alt="${esc(sys.imageAlt[lang])}" loading="lazy" />
+                </div>
+              </div>`
+            : ''
+        }
+      </div>
+    `;
+  }).join('');
 }
 
 function render() {
-  document.documentElement.lang = lang;
-  const currentTheme = getTheme();
+  const theme = getTheme();
+  const tabsHtml = RESEARCH.map(
+    (r) =>
+      `<button type="button" class="study-tab ${r.id === activeStudyId ? 'active' : ''}" data-study-tab="${r.id}">${esc(r.tab[lang])}</button>`
+  ).join('');
 
-  const filterButtons = (['all', 'quant', 'ai', 'apps', 'craft'] as Category[])
-    .map(
-      (c) =>
-        `<button type="button" class="filter-btn ${category === c ? 'active' : ''}" data-cat="${c}">${escapeHtml(
-          UI.filters[c][lang]
-        )}</button>`
-    )
-    .join('');
-
-  const expRows = EXPERIENCE.map(
+  const expHtml = EXPERIENCE.map(
     (e) => `
-    <button type="button" class="row ${selectedId === e.id ? 'is-selected' : ''}" data-item-id="${e.id}" aria-pressed="${selectedId === e.id}">
-      <span class="row-main">
-        <span class="row-title">${escapeHtml(e.org)}</span>
-        <span class="row-short">${escapeHtml(e.role[lang])}</span>
-      </span>
-      <span class="row-metric">${escapeHtml(e.period[lang])}</span>
-    </button>`
+      <div class="exp-row">
+        <div class="exp-period">${esc(e.period)}</div>
+        <div>
+          <h3 class="exp-title">${esc(e.role[lang])} <span class="exp-org">/ ${esc(e.org)}</span></h3>
+          <p class="exp-detail">${esc(e.detail[lang])}</p>
+        </div>
+      </div>`
   ).join('');
 
-  const stackRows = STACK_GROUPS.map(
-    (g) => `<div class="stack-line"><strong>${escapeHtml(g.label[lang])}:</strong>${escapeHtml(g.items)}</div>`
+  const stackHtml = STACK_GROUPS.map(
+    (g) => `
+      <div class="kv-row">
+        <div class="kv-key">${esc(g.label[lang])}</div>
+        <div class="kv-val mono">${esc(g.items)}</div>
+      </div>`
   ).join('');
 
-  const elsewhereRows = ELSEWHERE.map(
+  const linksHtml = ELSEWHERE.map(
     (e) => `
-    <a class="elsewhere-row" href="${escapeHtml(e.url)}" ${e.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>
-      <span class="row-title">${escapeHtml(e.label)}</span>
-      <span class="handle">${escapeHtml(e.handle)}</span>
-    </a>`
+      <div class="kv-row">
+        <div class="kv-key">${esc(e.label)}</div>
+        <div class="kv-val mono"><a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.handle)}</a></div>
+      </div>`
   ).join('');
-
-  const previewHtml = renderPreviewHtml(findItem(selectedId));
 
   app.innerHTML = `
-    <div class="page">
-      <header class="topbar">
-        <a href="/" class="brand">
-          <img src="/img/avatar.webp" alt="Muhammad Nizar" class="brand-avatar" width="30" height="30" />
-          <span class="brand-name">Muhammad Nizar</span>
-          <span class="brand-loc">${escapeHtml(UI.location[lang])}</span>
+    <div class="wrap">
+      <header class="site-header">
+        <a href="#top" class="site-id">
+          <img class="avatar" src="/img/avatar.webp" alt="Muhammad Nizar" width="34" height="34" />
+          <span class="site-name">Muhammad Nizar</span>
         </a>
-        <div class="controls">
-          <div class="seg" role="group" aria-label="Language">
-            <button type="button" class="seg-btn ${lang === 'id' ? 'active' : ''}" data-lang="id">ID</button>
-            <button type="button" class="seg-btn ${lang === 'en' ? 'active' : ''}" data-lang="en">EN</button>
+        <div class="header-right">
+          <nav class="top-nav" aria-label="Primary">
+            <a href="#research">${esc(UI.nav.research[lang])}</a>
+            <a href="#systems">${esc(UI.nav.systems[lang])}</a>
+            <a href="#experience">${esc(UI.nav.experience[lang])}</a>
+            <a href="#contact">${esc(UI.nav.contact[lang])}</a>
+          </nav>
+          <div class="util-group">
+            <button type="button" class="util-btn ${lang === 'en' ? 'active' : ''}" data-lang="en">EN</button>
+            <button type="button" class="util-btn ${lang === 'id' ? 'active' : ''}" data-lang="id">ID</button>
+            <button type="button" class="util-btn" id="theme-toggle">${theme === 'dark' ? 'light' : 'dark'}</button>
           </div>
-          <button type="button" id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
-            ${themeIcon(currentTheme)}
-          </button>
         </div>
       </header>
 
-      <main class="layout">
-        <div class="ledger-col">
-          <div class="intro">
-            <h1>${escapeHtml(UI.role[lang])}</h1>
-            <p>${escapeHtml(UI.intro[lang])}</p>
-            <p class="hint">${escapeHtml(UI.introSub[lang])}</p>
+      <main id="top">
+        <section class="hero">
+          <h1>${esc(UI.tagline[lang])}</h1>
+          <p>${esc(UI.bio[lang])}</p>
+          <div class="hero-links">
+            <a href="https://github.com/stim-blip" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/muhammad-nizar-dev/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://pribonezz.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad</a>
+            <a href="https://pypi.org/project/civicmetric/" target="_blank" rel="noopener noreferrer">PyPI</a>
+            <a href="mailto:pribonezzprisai@gmail.com">Email</a>
           </div>
+        </section>
 
-          <div class="filters" role="group" aria-label="Filter projects">
-            ${filterButtons}
+        <section class="section" id="research">
+          <div class="section-head">
+            <h2>${esc(UI.headings.research[lang])}</h2>
+            <p class="section-note">${esc(UI.headings.researchNote[lang])}</p>
           </div>
+          <div class="study-tabs" role="tablist">${tabsHtml}</div>
+          <div id="study-panel">${renderStudy()}</div>
+        </section>
 
-          ${renderSection('quant')}
-          ${renderSection('ai')}
-          ${renderSection('apps')}
-          ${renderSection('craft')}
+        <section class="section" id="systems">
+          <div class="section-head">
+            <h2>${esc(UI.headings.systems[lang])}</h2>
+          </div>
+          <div class="ledger" id="systems-ledger">${renderSystems()}</div>
+        </section>
 
-          <section class="ledger-section">
-            <div class="section-label">${escapeHtml(UI.sections.experience[lang])}</div>
-            <div class="rows">${expRows}</div>
-          </section>
+        <section class="section" id="experience">
+          <div class="section-head">
+            <h2>${esc(UI.headings.experience[lang])}</h2>
+          </div>
+          <div class="exp-list">${expHtml}</div>
+        </section>
 
-          <section class="ledger-section">
-            <div class="section-label">${escapeHtml(UI.sections.stack[lang])}</div>
-            <div class="rows">${stackRows}</div>
-          </section>
+        <section class="section" id="stack">
+          <div class="section-head">
+            <h2>${esc(UI.headings.stack[lang])}</h2>
+          </div>
+          <div class="kv-table">${stackHtml}</div>
+        </section>
 
-          <section class="ledger-section">
-            <div class="section-label">${escapeHtml(UI.sections.elsewhere[lang])}</div>
-            <div class="rows">${elsewhereRows}</div>
-          </section>
-
-          <footer class="footer">
-            <span>© 2026 Muhammad Nizar</span>
-            <span>${escapeHtml(UI.footer[lang])}</span>
-          </footer>
-        </div>
-
-        <aside class="preview-col" aria-label="${escapeHtml(UI.previewHint[lang])}">
-          <div class="preview-card" id="preview-desktop">${previewHtml}</div>
-        </aside>
+        <section class="section" id="contact">
+          <div class="section-head">
+            <h2>${esc(UI.headings.contact[lang])}</h2>
+          </div>
+          <div class="kv-table">${linksHtml}</div>
+        </section>
       </main>
+
+      <footer class="site-footer">
+        <span>Muhammad Nizar · Depok, Indonesia</span>
+        <span>${esc(UI.footer[lang])}</span>
+      </footer>
     </div>
 
-    <div class="mobile-backdrop" id="mobile-backdrop" ${mobileModalOpen ? '' : 'hidden'}>
-      <div class="mobile-sheet" role="dialog" aria-modal="true">
-        <div class="mobile-close-bar">
-          <button type="button" class="mobile-close" id="mobile-close">${escapeHtml(UI.close[lang])}</button>
+    <div class="lightbox" id="lightbox" ${lightbox ? '' : 'hidden'} role="dialog" aria-modal="true">
+      <div class="lightbox-inner">
+        ${lightbox ? `<img src="${esc(lightbox.src)}" alt="${esc(lightbox.caption)}" />` : ''}
+        <div class="lightbox-bar">
+          <span>${lightbox ? esc(lightbox.caption) : ''}</span>
+          <button type="button" class="lightbox-close" id="lightbox-close">${esc(UI.close[lang])}</button>
         </div>
-        <div id="preview-mobile-body">${previewHtml}</div>
       </div>
     </div>
   `;
 
-  // Language switcher
-  app.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = btn.dataset.lang as Lang;
-      if (next !== lang) {
-        lang = next;
-        try {
-          localStorage.setItem('nizar_lang', lang);
-        } catch {
-          // ignore
-        }
-        render();
-      }
-    });
-  });
+  bindEvents();
+}
 
-  // Theme toggle
-  app.querySelector<HTMLButtonElement>('#theme-toggle')?.addEventListener('click', () => {
-    setTheme(getTheme() === 'dark' ? 'light' : 'dark');
-  });
-
-  // Category filter
-  app.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((btn) => {
+function bindEvents() {
+  document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      category = btn.dataset.cat as Category;
-      if (category !== 'all') {
-        const firstInCat = PROJECTS.find((p) => p.category === category);
-        if (firstInCat) {
-          selectedId = firstInCat.id;
-          showSecondary = false;
-        }
+      lang = btn.dataset.lang === 'id' ? 'id' : 'en';
+      try {
+        localStorage.setItem('nizar_lang', lang);
+      } catch {
+        // ignore
       }
       render();
     });
   });
 
-  // Row interactions (hover/focus updates right panel on desktop; click opens sheet on mobile)
-  app.querySelectorAll<HTMLButtonElement>('[data-item-id]').forEach((row) => {
-    const id = row.dataset.itemId!;
-    const select = () => {
-      if (selectedId !== id) {
-        selectedId = id;
-        showSecondary = false;
-        updatePreviewOnly();
-      }
-    };
-    row.addEventListener('mouseenter', select);
-    row.addEventListener('focus', select);
-    row.addEventListener('click', () => {
-      select();
-      if (window.matchMedia('(max-width: 920px)').matches) {
-        mobileModalOpen = true;
-        const bd = document.querySelector<HTMLDivElement>('#mobile-backdrop');
-        if (bd) bd.hidden = false;
-      }
+  document.querySelector<HTMLButtonElement>('#theme-toggle')?.addEventListener('click', () => {
+    setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-study-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeStudyId = btn.dataset.studyTab || 'mabc';
+      showSecondary = false;
+      render();
     });
   });
 
-  // Mobile sheet close
-  const backdrop = document.querySelector<HTMLDivElement>('#mobile-backdrop');
-  const closeModal = () => {
-    mobileModalOpen = false;
-    if (backdrop) backdrop.hidden = true;
-  };
-  document.querySelector<HTMLButtonElement>('#mobile-close')?.addEventListener('click', closeModal);
-  backdrop?.addEventListener('click', (e) => {
-    if (e.target === backdrop) closeModal();
+  document.querySelectorAll<HTMLButtonElement>('[data-fig-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      showSecondary = btn.dataset.figMode === 'secondary';
+      render();
+    });
   });
 
-  bindAltToggle();
+  document.querySelectorAll<HTMLButtonElement>('[data-sys-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.sysToggle || null;
+      openSystemId = openSystemId === id ? null : id;
+      render();
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-zoom-src]').forEach((el) => {
+    el.addEventListener('click', () => {
+      lightbox = {
+        src: el.dataset.zoomSrc || '',
+        caption: el.dataset.zoomCap || '',
+      };
+      render();
+    });
+  });
+
+  document.querySelector<HTMLButtonElement>('#lightbox-close')?.addEventListener('click', () => {
+    lightbox = null;
+    render();
+  });
+
+  document.querySelector<HTMLDivElement>('#lightbox')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) {
+      lightbox = null;
+      render();
+    }
+  });
 }
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && lightbox) {
+    lightbox = null;
+    render();
+  }
+});
 
 render();
