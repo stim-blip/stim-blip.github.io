@@ -196,7 +196,7 @@ export const PROJECTS: ProjectItem[] = [
       en: '52-trial audit across 17Y daily & tick data',
       id: 'Audit 52 hipotesis pada 17 thn data & tick',
     },
-    metric: '309.4M ticks',
+    metric: '394.4M ticks',
     image: '/img/mhgs.webp',
     imageAlt: {
       en: '17-year MHGS risk-adjusted equity curve versus passive gold',
@@ -206,12 +206,12 @@ export const PROJECTS: ProjectItem[] = [
     imageBg: 'light',
     secondaryImage: '/img/mhgs-pbo.webp',
     secondaryCaption: {
-      en: 'CSCV PBO audit across 924 splits (17Y LFT 16.1% PASS vs. 7Y Hybrid 52.6% flagged)',
-      id: 'Audit CSCV PBO di 924 split (17Y LFT 16,1% LOLOS vs. 7Y Hybrid 52,6% ditandai)',
+      en: 'CSCV PBO audit across 924 splits (17Y LFT 16.1% PASS | 7Y Hybrid 52.6% -> v1.1 11Y Hybrid 17.5% PASS across 394.4M ticks)',
+      id: 'Audit CSCV PBO di 924 split (17Y LFT 16,1% LOLOS | 7Y Hybrid 52,6% -> v1.1 11Y Hybrid 17,5% LOLOS pada 394,4 jt tick)',
     },
     summary: {
-      en: 'Empirical research monograph auditing 52 pre-registered spot gold hypotheses using a custom Rust tick parser, Numba broker simulator, and five-module Python engine (10/10 bit-for-bit causality tests). Separates a certified 17Y core (Sharpe +0.97, MaxDD 13.2%, PBO 16.1%) from a provisional 7Y hybrid (PBO 52.6%) and ships standalone five_gate_audit.py.',
-      id: 'Monograf riset empiris yang mengaudit 52 hipotesis emas spot lewat parser tick Rust, simulator Numba, dan engine Python lima modul (10/10 tes kausalitas bit-for-bit). Memisahkan inti 17 tahun yang lolos 5-Gate (Sharpe +0,97, MaxDD 13,2%, PBO 16,1%) dari hybrid 7 tahun (PBO 52,6%), lengkap dengan modul five_gate_audit.py.',
+      en: 'Empirical research monograph (v1.1) auditing 52 pre-registered spot gold hypotheses across 17Y daily data and 394.4M real bid-ask ticks (11Y, 2016-2026) using a custom Rust tick parser, Numba simulator, and 5-module Python engine (10/10 causality tests). Both 17Y LFT core (Sharpe +0.97, PBO 16.1%) and 11Y Hybrid (Sharpe +1.24, MaxDD 4.8%, PBO 17.5%, 11/11 positive years) clear 5/5 gates, while the frozen liquidity filter blocked 605/605 losing trades (-13.0%) in untouched 2016-2019 OOS.',
+      id: 'Monograf riset empiris (v1.1) yang mengaudit 52 hipotesis emas spot pada 17 thn data harian dan 394,4 juta tick riil (11 thn, 2016-2026) lewat parser Rust, simulator Numba, dan engine Python 5 modul (10/10 tes kausalitas). Inti 17 thn (Sharpe +0,97, PBO 16,1%) dan Hybrid 11 thn (Sharpe +1,24, MaxDD 4,8%, PBO 17,5%, 11/11 thn positif) sama-sama lolos 5/5 Gate, sementara filter likuiditas memblokir 605/605 trade rugi (-13,0%) di OOS 2016-2019.',
     },
     stack: ['Python', 'Rust', 'Numba', 'Econometrics', 'DSR / PBO / SPA', 'Monte Carlo'],
     links: [
