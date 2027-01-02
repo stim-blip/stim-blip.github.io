@@ -3,35 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Muhammad Nizar | Quantitative Research &amp; Systems</title>
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var cs = localStorage.getItem('color-scheme');
+        if (cs === 'light' || cs === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = cs;
+        }
+      } catch (e) {}
+    </script>
+    <title>Muhammad Nizar — Quantitative Research &amp; Systems</title>
     <meta
       name="description"
-      content="Muhammad Nizar: empirical quantitative research across 1.38B real bid-ask ticks (Gold, Crypto, G10 FX), public fiscal econometrics (CivicMetric, IDR 1,365T APBD audit), and low-overhead systems in Rust, Python, Kotlin, and C++."
+      content="Muhammad Nizar: empirical quantitative research across 1.38B real bid-ask ticks and 21-year emerging-market equities, public-finance econometrics (CivicMetric v0.5.0, 7.64M procurement packages & 546 Pemda), and low-RAM systems in Rust, Python, Kotlin, and C++."
     />
-    <meta property="og:title" content="Muhammad Nizar | Quantitative Research & Systems" />
+    <link rel="canonical" href="https://stim-blip.github.io/" />
+    <meta property="og:title" content="Muhammad Nizar — Quantitative Research & Systems" />
     <meta
       property="og:description"
-      content="Empirical quantitative research across 1.38B real bid-ask ticks, public fiscal econometrics, and native systems engineering."
+      content="Empirical quantitative research (M1-Cap, E1-Def, MHGS, MPCS, MABC), public-finance econometrics (7.64M SIRUP packages & 546 Pemda), and native systems engineering."
     />
-    <meta property="og:image" content="https://stim-blip.github.io/img/mabc.webp" />
+    <meta property="og:url" content="https://stim-blip.github.io/" />
+    <meta property="og:image" content="https://stim-blip.github.io/img/m1-cap.webp" />
     <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@MuhammadNlzar" />
+    <meta name="twitter:title" content="Muhammad Nizar — Quantitative Research & Systems" />
+    <meta
+      name="twitter:description"
+      content="Empirical quantitative research, public-finance econometrics, and low-RAM systems."
+    />
+    <meta name="twitter:image" content="https://stim-blip.github.io/img/m1-cap.webp" />
     <link rel="icon" type="image/webp" href="/img/avatar.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
       rel="stylesheet"
     />
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('nizar_theme');
-          document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'light');
-        }
-      })();
-    </script>
   </head>
   <body>
     <div id="app"></div>

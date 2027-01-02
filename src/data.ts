@@ -16,6 +16,8 @@ export interface MetricPair {
   value: string;
 }
 
+export type StatusTone = 'live' | 'pass' | 'caution';
+
 export interface ResearchStudy {
   id: string;
   tab: BiText;
@@ -23,6 +25,7 @@ export interface ResearchStudy {
   title: BiText;
   period: string;
   status: BiText;
+  statusTone: StatusTone;
   metrics: MetricPair[];
   image: string;
   imageAlt: BiText;
@@ -58,13 +61,18 @@ export interface ExpItem {
 }
 
 export const UI = {
+  brand: 'Muhammad Nizar',
+  subtitle: {
+    en: 'Quantitative Research & Systems',
+    id: 'Riset Kuantitatif & Sistem',
+  },
   tagline: {
-    en: 'Quantitative researcher and systems engineer in Depok, Indonesia.',
-    id: 'Peneliti kuantitatif dan systems engineer di Depok, Indonesia.',
+    en: 'Empirical quantitative research, public-finance econometrics, and low-RAM systems.',
+    id: 'Riset kuantitatif empiris, ekonometrika keuangan publik, dan sistem hemat RAM.',
   },
   bio: {
-    en: 'I test systematic trading ideas on raw bid-ask tick data, build public fiscal audit tools in Python, and write low-overhead software in Rust, Kotlin, and C++ for hardware with 5.6 GB RAM.',
-    id: 'Saya menguji strategi trading sistematis pada data tick bid-ask riil, membangun library audit fiskal di Python, serta menulis software hemat memori di Rust, Kotlin, dan C++ untuk laptop 5,6 GB RAM.',
+    en: 'I test systematic market strategies on raw bid-ask tick histories, audit public budgets and procurement records in Python, and build native Rust, Kotlin, and C++ tools tuned for 5.6 GB RAM hardware in Depok, Indonesia.',
+    id: 'Saya menguji strategi pasar sistematis pada data tick bid-ask riil, mengaudit anggaran serta pengadaan publik di Python, dan membangun software native Rust, Kotlin, dan C++ yang ringan untuk laptop 5,6 GB RAM di Depok, Indonesia.',
   },
   nav: {
     overview: { en: 'Overview', id: 'Ringkasan' },
@@ -84,18 +92,18 @@ export const UI = {
     experience: { en: 'Background', id: 'Pengalaman' },
     stack: { en: 'Tools', id: 'Perangkat' },
     contact: { en: 'Links', id: 'Tautan' },
-    featured: { en: 'Latest Study', id: 'Riset Terbaru' },
+    featured: { en: 'Flagship Study', id: 'Riset Utama' },
     openAllResearch: { en: 'Inspect all 6 studies', id: 'Buka semua 6 riset' },
     openAllSystems: { en: 'Browse all 7 systems', id: 'Lihat semua 7 sistem' },
   },
-  zoomHint: { en: 'Click figure to enlarge', id: 'Klik grafik untuk memperbesar' },
-  tapZoomHint: { en: 'Tap figure to zoom', id: 'Ketuk grafik untuk zoom' },
+  zoomHint: { en: 'Open full-resolution figure', id: 'Buka grafik resolusi penuh' },
+  tapZoomHint: { en: 'Tap figure for full-screen zoom', id: 'Ketuk grafik untuk zoom layar penuh' },
   close: { en: 'Close', id: 'Tutup' },
-  showDetails: { en: 'Open', id: 'Buka' },
-  hideDetails: { en: 'Close', id: 'Tutup' },
+  themeDark: { en: 'Dark', id: 'Gelap' },
+  themeLight: { en: 'Light', id: 'Terang' },
   footer: {
-    en: 'Static TypeScript & Vite. No analytics or third-party trackers.',
-    id: 'TypeScript statis & Vite. Tanpa analitik atau pelacak pihak ketiga.',
+    en: 'Static TypeScript & Vite. Zero trackers.',
+    id: 'TypeScript statis & Vite. Tanpa pelacak.',
   },
 };
 
@@ -110,13 +118,14 @@ export const RESEARCH: ResearchStudy[] = [
   {
     id: 'm1-cap',
     tab: { en: 'Multi-Asset (M1-Cap)', id: 'Multi-Aset (M1-Cap)' },
-    shortMetric: '+2.04 SR · -10.0% DD',
+    shortMetric: '+2.04 SR / -10% DD',
     title: {
       en: 'M1-Cap: Capped-Drawdown Multi-Asset Systematic Futures/CFD Program',
       id: 'M1-Cap: Program Multi-Aset Sistematis dengan Batas Drawdown -10%',
     },
-    period: '2013–2026 · OPSEC-Redacted Institutional Tearsheet',
+    period: '2013–2026, OPSEC-Redacted Tearsheet',
     status: { en: 'Forward demo live (MT5)', id: 'Forward demo aktif (MT5)' },
+    statusTone: 'live',
     metrics: [
       { label: { en: 'Sharpe (2x cost)', id: 'Sharpe (2x biaya)' }, value: '+2.04 (+1.99)' },
       { label: { en: 'CAGR / MaxDD', id: 'CAGR / MaxDD' }, value: '+25.9% / -10.0%' },
@@ -150,13 +159,14 @@ export const RESEARCH: ResearchStudy[] = [
   {
     id: 'e1-def',
     tab: { en: 'EM Equities (E1-Def)', id: 'Ekuitas IDX (E1-Def)' },
-    shortMetric: '+1.48 SR · 0.0% PBO',
+    shortMetric: '+1.48 SR / 0% PBO',
     title: {
       en: 'E1-Def: 21-Year Defensive Emerging-Market Equity Allocation (IDX & 5 Asian Markets)',
       id: 'E1-Def: Alokasi Ekuitas Pasar Berkembang 21 Tahun (BEI & 5 Pasar Asia)',
     },
-    period: '2006–2026 · Monograph No. 4 (5/5 Gates PASS)',
-    status: { en: '5/5 gates cleared · 21/21 positive years', id: 'Lolos 5/5 Gate · 21/21 tahun positif' },
+    period: '2006–2026, Monograph No. 4',
+    status: { en: '5/5 gates cleared, 21/21 positive years', id: 'Lolos 5/5 Gate, 21/21 tahun positif' },
+    statusTone: 'pass',
     metrics: [
       { label: { en: '21Y Sharpe (2x)', id: 'Sharpe 21T (2x)' }, value: '+1.48 (+1.39)' },
       { label: { en: 'CAGR (IDR / USD)', id: 'CAGR (IDR / USD)' }, value: '+12.9% / +9.4%' },
@@ -191,13 +201,14 @@ export const RESEARCH: ResearchStudy[] = [
   {
     id: 'mabc',
     tab: { en: 'Multi-Asset (MABC)', id: 'Multi-Aset (MABC)' },
-    shortMetric: '+1.72 SR · -7.2% DD',
+    shortMetric: '+1.72 SR / -7.2% DD',
     title: {
       en: 'Hard to Fool Across Asset Classes: Orthogonality, Dynamic Sizing & Real Lots',
       id: 'Hard to Fool Across Asset Classes: Ortogonalitas, Sizing Dinamis & Lot Riil',
     },
-    period: '2020–2026 · Monograph No. 3',
+    period: '2020–2026, Monograph No. 3',
     status: { en: 'Forward demo running', id: 'Sedang uji forward demo' },
+    statusTone: 'live',
     metrics: [
       { label: { en: 'Ticks', id: 'Tick Riil' }, value: '1.095B' },
       { label: { en: 'Sharpe (2x cost)', id: 'Sharpe (2x biaya)' }, value: '+1.72 (+1.62)' },
@@ -233,13 +244,14 @@ export const RESEARCH: ResearchStudy[] = [
   {
     id: 'mhgs',
     tab: { en: 'Gold (MHGS v1.1)', id: 'Emas (MHGS v1.1)' },
-    shortMetric: '+1.24 SR · 17.5% PBO',
+    shortMetric: '+1.24 SR / 17.5% PBO',
     title: {
       en: 'Hard to Fool in Gold: 52 Hypotheses Across 17 Years and 394 Million Ticks',
       id: 'Hard to Fool in Gold: Audit 52 Hipotesis pada 17 Tahun dan 394 Juta Tick',
     },
-    period: '2010–2026 · Monograph No. 1 (v1.1)',
+    period: '2010–2026, Monograph No. 1 (v1.1)',
     status: { en: '5/5 gates cleared (LFT 17Y & Hybrid 11Y)', id: 'Lolos 5/5 Gate (LFT 17T & Hybrid 11T)' },
+    statusTone: 'pass',
     metrics: [
       { label: { en: 'Ticks (11Y)', id: 'Tick (11 Thn)' }, value: '394.4M' },
       { label: { en: '11Y Hybrid SR', id: 'Sharpe 11 Thn' }, value: '+1.24 (t +4.12)' },
@@ -275,13 +287,14 @@ export const RESEARCH: ResearchStudy[] = [
   {
     id: 'mpcs',
     tab: { en: 'Crypto (MPCS)', id: 'Kripto (MPCS)' },
-    shortMetric: '+1.45 SR · 31.3% PBO',
+    shortMetric: '+1.45 SR / 31.3% PBO',
     title: {
       en: 'Hard to Fool in Crypto: 51 Hypotheses Across 785M Real Ticks & a -53% Holdout',
       id: 'Hard to Fool in Crypto: Audit 51 Hipotesis pada 785 Juta Tick & Holdout -53%',
     },
-    period: '2020–2026 · Monograph No. 2',
+    period: '2020–2026, Monograph No. 2',
     status: { en: '4/5 gates (honest Gate 5 warning)', id: '4/5 Gate (peringatan jujur Gate 5)' },
+    statusTone: 'caution',
     metrics: [
       { label: { en: 'Ticks', id: 'Tick Riil' }, value: '785.6M' },
       { label: { en: 'Sharpe (2x spread)', id: 'Sharpe (2x spread)' }, value: '+1.45 (+1.38)' },
@@ -317,13 +330,14 @@ export const RESEARCH: ResearchStudy[] = [
   {
     id: 'fx-audit',
     tab: { en: 'G10 FX Audit', id: 'Audit G10 FX' },
-    shortMetric: '0/54 · 207.4M ticks',
+    shortMetric: '0/54, 207.4M ticks',
     title: {
       en: 'Why 54 G10 FX Strategies Failed Retail Execution (207M Ticks & Close-Time Mirages)',
       id: 'Kenapa 54 Strategi G10 FX Gagal di Eksekusi Retail (207 Juta Tick & Jebakan Jam Tutup)',
     },
-    period: '2010–2026 · Negative-Result Empirical Audit',
+    period: '2010–2026, Negative-Result Audit',
     status: { en: 'Rejected for live deployment (0/54 survivors)', id: 'Ditolak untuk live (0/54 lolos)' },
+    statusTone: 'caution',
     metrics: [
       { label: { en: 'Hypotheses', id: 'Hipotesis' }, value: '54 tested' },
       { label: { en: 'FX Ticks', id: 'Tick FX Riil' }, value: '207.4M' },
@@ -362,7 +376,7 @@ export const SYSTEMS: SystemItem[] = [
       en: 'Zero-dependency Python library, CLI, and 10-tool stdio JSON-RPC 2.0 MCP server. v0.5.0 replaces heuristic thresholds with Benjamini–Hochberg FDR, exact power-law & non-round binomial bunching tests, log-scale outliers, method-split Benford checks, Placebo-in-Time Panel DiD, SIRUP/BPK adapters, and a compact SQLite hub query layer.',
       id: 'Library Python zero-dependency, CLI, dan server MCP JSON-RPC 2.0 (10 tool). v0.5.0 mengganti aturan heuristik dengan BH-FDR, uji binomial bunching ber-kontrol power-law & angka bulat, outlier log-scale, Benford per metode, Placebo-in-Time DiD, adapter SIRUP/BPK, serta indeks query SQLite.',
     },
-    metric: '56/56 tests · 10 MCP',
+    metric: '56/56 tests, 10 MCP',
     stack: 'Python, SQLite, MCP, BH-FDR, PyPI',
     image: '/img/civicweb.webp',
     imageAlt: { en: 'CivicMetric terminal audit interface', id: 'Tampilan audit terminal CivicMetric' },
@@ -385,7 +399,7 @@ export const SYSTEMS: SystemItem[] = [
       en: 'Nationwide empirical audit documenting a -98.1% (53.8x) procurement cliff past Indonesia’s Rp200M direct-contracting limit (14.68x bunching in Pengadaan Langsung vs. 1.45–1.54x placebo cutoffs), a 7-year structural drop in capital spend (19.7% to 11.1%) with 38.7–42.2% Q4 cash surges, and BH-FDR validation against BPK RI opinions confirming Goodhart’s Law (absorption p = 0.342).',
       id: 'Audit nasional yang menemukan tebing pengadaan -98,1% (53,8x) tepat melewati batas Rp200 jt Perpres (bunching 14,68x di Pengadaan Langsung vs. 1,45–1,54x ambang placebo), penurunan struktural Belanja Modal 7 tahun (19,7% ke 11,1%) dengan lonjakan Q4 38,7–42,2%, serta validasi BH-FDR terhadap opini BPK yang membuktikan Goodhart’s Law (serapan p = 0,342).',
     },
-    metric: '7.64M pkgs · 546 Pemda',
+    metric: '7.64M pkgs, 546 Pemda',
     stack: 'Python, DJPK, SIRUP, BPK IHPS, SQLite',
     image: '/img/apbd-v2-sirup.webp',
     imageAlt: {

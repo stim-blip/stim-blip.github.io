@@ -11,15 +11,19 @@ import {
 
 export interface DesktopProps {
   lang: Lang;
-  theme: 'light' | 'dark';
+  renderedTheme: 'light' | 'dark';
   activeStudyId: string;
   showSecondary: boolean;
   activeSystemId: string;
   esc: (s: string) => string;
 }
 
-export function renderDesktop(p: DesktopProps): string {
-  const { lang, theme, activeStudyId, showSecondary, activeSystemId, esc } = p;
+export function renderDesktopStudyCanvas(
+  lang: Lang,
+  activeStudyId: string,
+  showSecondary: boolean,
+  esc: (s: string) => string
+): string {
   const st = RESEARCH.find((r) => r.id === activeStudyId) ?? RESEARCH[0];
   const hasSec = Boolean(st.secondaryImage);
   const imgSrc = hasSec && showSecondary ? st.secondaryImage! : st.image;
@@ -27,29 +31,6 @@ export function renderDesktop(p: DesktopProps): string {
     hasSec && showSecondary && st.secondaryCaption
       ? st.secondaryCaption[lang]
       : st.imageCaption[lang];
-
-  const sys = SYSTEMS.find((s) => s.id === activeSystemId) ?? SYSTEMS[0];
-
-  const railLinks = ELSEWHERE.map(
-    (e) =>
-      `<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.label)}</a>`
-  ).join('');
-
-  const scopeCells = SCOPE_LEDGER.map(
-    (item) => `
-      <div class="desk-scope-cell">
-        <span class="desk-scope-val">${esc(item.value)}</span>
-        <span class="desk-scope-lbl">${esc(item.label[lang])}</span>
-      </div>`
-  ).join('');
-
-  const studyListHtml = RESEARCH.map(
-    (r) => `
-      <button type="button" class="desk-study-item ${r.id === st.id ? 'active' : ''}" data-study-tab="${r.id}">
-        <span class="desk-study-item-name">${esc(r.tab[lang])}</span>
-        <span class="desk-study-item-stat">${esc(r.shortMetric)}</span>
-      </button>`
-  ).join('');
 
   const studyMetricsHtml = st.metrics
     .map(
@@ -63,8 +44,8 @@ export function renderDesktop(p: DesktopProps): string {
 
   const figSwitchHtml = hasSec
     ? `<div class="figure-switch" role="group" aria-label="Figure view">
-        <button type="button" class="fig-btn ${!showSecondary ? 'active' : ''}" data-fig-mode="primary">${esc(st.togglePrimaryLabel?.[lang] ?? 'Primary')}</button>
-        <button type="button" class="fig-btn ${showSecondary ? 'active' : ''}" data-fig-mode="secondary">${esc(st.toggleSecondaryLabel?.[lang] ?? 'Audit')}</button>
+        <button type="button" class="fig-btn ${!showSecondary ? 'active' : ''}" data-fig-mode="primary" aria-pressed="${!showSecondary}">${esc(st.togglePrimaryLabel?.[lang] ?? 'Primary')}</button>
+        <button type="button" class="fig-btn ${showSecondary ? 'active' : ''}" data-fig-mode="secondary" aria-pressed="${showSecondary}">${esc(st.toggleSecondaryLabel?.[lang] ?? 'Audit')}</button>
       </div>`
     : '';
 
@@ -75,21 +56,126 @@ export function renderDesktop(p: DesktopProps): string {
     )
     .join('');
 
-  const systemsTableHtml = SYSTEMS.map(
-    (item) => `
-      <button type="button" class="desk-sys-row ${item.id === sys.id ? 'active' : ''}" data-sys-select="${item.id}">
-        <span class="desk-sys-name">${esc(item.name)}</span>
-        <span class="desk-sys-domain">${esc(item.domain[lang])}</span>
-        <span class="desk-sys-metric">${esc(item.metric)}</span>
-      </button>`
-  ).join('');
+  return `
+    <div class="study-header">
+      <h3 class="study-title">${esc(st.title[lang])}</h3>
+      <span class="study-meta">${esc(st.period)}</span>
+    </div>
 
+    <div class="metric-strip">${studyMetricsHtml}</div>
+
+    <figure class="exhibit-figure">
+      <button
+        type="button"
+        class="exhibit-stage"
+        data-zoom-src="${esc(imgSrc)}"
+        data-zoom-cap="${esc(caption)}"
+        data-zoom-study="${st.id}"
+        title="${esc(UI.zoomHint[lang])}"
+      >
+        <img src="${esc(imgSrc)}" alt="${esc(st.imageAlt[lang])}" fetchpriority="high" decoding="async" />
+      </button>
+      <figcaption class="exhibit-bar">
+        <span class="exhibit-caption">${esc(caption)}</span>
+        ${figSwitchHtml}
+      </figcaption>
+    </figure>
+
+    <p class="study-summary">${esc(st.summary[lang])}</p>
+
+    <div class="study-links">
+      ${studyLinksHtml}
+      <span class="study-status ${st.statusTone}">
+        <span class="status-dot ${st.statusTone}" aria-hidden="true"></span>
+        ${esc(st.status[lang])}
+      </span>
+    </div>
+  `;
+}
+
+export function renderDesktopSystemInspector(
+  lang: Lang,
+  activeSystemId: string,
+  esc: (s: string) => string
+): string {
+  const sys = SYSTEMS.find((s) => s.id === activeSystemId) ?? SYSTEMS[0];
   const sysLinksHtml = sys.links
     .map(
       (l) =>
         `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label[lang])}</a>`
     )
     .join('');
+
+  return `
+    <button
+      type="button"
+      class="desk-sys-preview ${sys.imageBg === 'dark' ? 'is-dark' : ''}"
+      data-zoom-src="${esc(sys.image)}"
+      data-zoom-cap="${esc(sys.name + ': ' + sys.domain[lang])}"
+      data-zoom-bg="${sys.imageBg === 'dark' ? 'dark' : 'light'}"
+      title="${esc(UI.zoomHint[lang])}"
+    >
+      <img src="${esc(sys.image)}" alt="${esc(sys.imageAlt[lang])}" loading="lazy" decoding="async" />
+    </button>
+    <div class="desk-sys-head">
+      <h3>${esc(sys.name)}</h3>
+      <span class="desk-sys-tag">${esc(sys.metric)}</span>
+    </div>
+    <p class="desk-sys-detail">${esc(sys.detail[lang])}</p>
+    <div class="drawer-stack">${esc(sys.stack)}</div>
+    <div class="drawer-links">${sysLinksHtml}</div>
+  `;
+}
+
+export function renderDesktop(p: DesktopProps): string {
+  const { lang, renderedTheme, activeStudyId, showSecondary, activeSystemId, esc } = p;
+  const st = RESEARCH.find((r) => r.id === activeStudyId) ?? RESEARCH[0];
+  const sys = SYSTEMS.find((s) => s.id === activeSystemId) ?? SYSTEMS[0];
+
+  const railLinks = ELSEWHERE.map(
+    (e) =>
+      `<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.label)}</a>`
+  ).join('');
+
+  const ledgerCells = SCOPE_LEDGER.map(
+    (item) => `
+      <div class="desk-ledger-cell">
+        <span class="desk-ledger-val">${esc(item.value)}</span>
+        <span class="desk-ledger-lbl">${esc(item.label[lang])}</span>
+      </div>`
+  ).join('');
+
+  const studyListHtml = RESEARCH.map(
+    (r) => `
+      <button
+        type="button"
+        role="tab"
+        aria-selected="${r.id === st.id}"
+        class="desk-study-item ${r.id === st.id ? 'active' : ''}"
+        data-study-tab="${r.id}"
+      >
+        <span class="desk-study-item-top">
+          <span class="status-dot ${r.statusTone}" aria-hidden="true"></span>
+          <span class="desk-study-item-name">${esc(r.tab[lang])}</span>
+        </span>
+        <span class="desk-study-item-stat">${esc(r.shortMetric)}</span>
+      </button>`
+  ).join('');
+
+  const systemsTableHtml = SYSTEMS.map(
+    (item) => `
+      <button
+        type="button"
+        role="option"
+        aria-selected="${item.id === sys.id}"
+        class="desk-sys-row ${item.id === sys.id ? 'active' : ''}"
+        data-sys-select="${item.id}"
+      >
+        <span class="desk-sys-name">${esc(item.name)}</span>
+        <span class="desk-sys-domain">${esc(item.domain[lang])}</span>
+        <span class="desk-sys-metric">${esc(item.metric)}</span>
+      </button>`
+  ).join('');
 
   const expHtml = EXPERIENCE.map(
     (e) => `
@@ -118,24 +204,26 @@ export function renderDesktop(p: DesktopProps): string {
       </div>`
   ).join('');
 
+  const themeNextLabel = renderedTheme === 'dark' ? UI.themeLight[lang] : UI.themeDark[lang];
+
   return `
     <div class="desk-shell">
       <aside class="desk-rail" aria-label="Site navigation">
         <div class="desk-rail-top">
           <a href="#overview" class="desk-id">
-            <img class="avatar" src="/img/avatar.webp" alt="Muhammad Nizar" width="40" height="40" />
+            <img class="avatar" src="/img/avatar.webp" alt="Muhammad Nizar" width="42" height="42" />
             <div>
-              <span class="desk-name">Muhammad Nizar</span>
-              <span class="desk-loc">Depok, Indonesia</span>
+              <span class="desk-name">${esc(UI.brand)}</span>
+              <span class="desk-loc">${esc(UI.subtitle[lang])}</span>
             </div>
           </a>
 
           <nav class="desk-nav" aria-label="Sections">
-            <a href="#overview">${esc(UI.nav.overview[lang])}</a>
-            <a href="#research">${esc(UI.nav.research[lang])}</a>
-            <a href="#systems">${esc(UI.nav.systems[lang])}</a>
-            <a href="#experience">${esc(UI.nav.experience[lang])}</a>
-            <a href="#contact">${esc(UI.nav.contact[lang])}</a>
+            <a href="#overview" data-nav-sec="overview" aria-current="location">${esc(UI.nav.overview[lang])}</a>
+            <a href="#research" data-nav-sec="research">${esc(UI.nav.research[lang])}</a>
+            <a href="#systems" data-nav-sec="systems">${esc(UI.nav.systems[lang])}</a>
+            <a href="#experience" data-nav-sec="experience">${esc(UI.nav.experience[lang])}</a>
+            <a href="#contact" data-nav-sec="contact">${esc(UI.nav.contact[lang])}</a>
           </nav>
 
           <div class="desk-rail-links">
@@ -144,23 +232,19 @@ export function renderDesktop(p: DesktopProps): string {
         </div>
 
         <div class="desk-rail-controls">
-          <div class="util-group">
+          <div class="util-group" role="group" aria-label="Language">
             <button type="button" class="util-btn ${lang === 'en' ? 'active' : ''}" data-lang="en">EN</button>
             <button type="button" class="util-btn ${lang === 'id' ? 'active' : ''}" data-lang="id">ID</button>
           </div>
-          <button type="button" class="util-btn" id="theme-toggle">${theme === 'dark' ? 'light' : 'dark'}</button>
+          <button type="button" class="util-btn" id="theme-toggle" aria-label="Switch color scheme">${esc(themeNextLabel)}</button>
         </div>
       </aside>
 
       <main class="desk-main">
         <section class="desk-hero" id="overview">
-          <div class="desk-hero-copy">
-            <h1>${esc(UI.tagline[lang])}</h1>
-            <p>${esc(UI.bio[lang])}</p>
-          </div>
-          <div class="desk-scope-grid">
-            ${scopeCells}
-          </div>
+          <h1>${esc(UI.tagline[lang])}</h1>
+          <p class="desk-hero-bio">${esc(UI.bio[lang])}</p>
+          <div class="desk-ledger-bar">${ledgerCells}</div>
         </section>
 
         <section class="desk-section" id="research">
@@ -174,30 +258,8 @@ export function renderDesktop(p: DesktopProps): string {
               ${studyListHtml}
             </div>
 
-            <article class="desk-study-canvas">
-              <div class="study-header">
-                <h3 class="study-title">${esc(st.title[lang])}</h3>
-                <span class="study-meta">${esc(st.period)}</span>
-              </div>
-
-              <div class="metric-strip">${studyMetricsHtml}</div>
-
-              <figure class="exhibit-figure">
-                <div class="exhibit-stage" data-zoom-src="${esc(imgSrc)}" data-zoom-cap="${esc(caption)}" title="${esc(UI.zoomHint[lang])}">
-                  <img src="${esc(imgSrc)}" alt="${esc(st.imageAlt[lang])}" loading="eager" />
-                </div>
-                <figcaption class="exhibit-bar">
-                  <span class="exhibit-caption">${esc(caption)}</span>
-                  ${figSwitchHtml}
-                </figcaption>
-              </figure>
-
-              <p class="study-summary">${esc(st.summary[lang])}</p>
-
-              <div class="study-links">
-                ${studyLinksHtml}
-                <span class="study-status">${esc(st.status[lang])}</span>
-              </div>
+            <article class="desk-study-canvas" id="desk-study-canvas" role="tabpanel">
+              ${renderDesktopStudyCanvas(lang, activeStudyId, showSecondary, esc)}
             </article>
           </div>
         </section>
@@ -212,17 +274,8 @@ export function renderDesktop(p: DesktopProps): string {
               ${systemsTableHtml}
             </div>
 
-            <aside class="desk-sys-inspector">
-              <div class="desk-sys-preview ${sys.imageBg === 'dark' ? 'is-dark' : ''}" data-zoom-src="${esc(sys.image)}" data-zoom-cap="${esc(sys.name + ': ' + sys.domain[lang])}" title="${esc(UI.zoomHint[lang])}">
-                <img src="${esc(sys.image)}" alt="${esc(sys.imageAlt[lang])}" loading="lazy" />
-              </div>
-              <div class="desk-sys-head">
-                <h3>${esc(sys.name)}</h3>
-                <span class="desk-sys-tag">${esc(sys.metric)}</span>
-              </div>
-              <p class="desk-sys-detail">${esc(sys.detail[lang])}</p>
-              <div class="drawer-stack">${esc(sys.stack)}</div>
-              <div class="drawer-links">${sysLinksHtml}</div>
+            <aside class="desk-sys-inspector" id="desk-sys-inspector">
+              ${renderDesktopSystemInspector(lang, activeSystemId, esc)}
             </aside>
           </div>
         </section>
@@ -249,7 +302,7 @@ export function renderDesktop(p: DesktopProps): string {
         </section>
 
         <footer class="site-footer">
-          <span>Muhammad Nizar · Depok, Indonesia</span>
+          <span>Muhammad Nizar, Depok</span>
           <span>${esc(UI.footer[lang])}</span>
         </footer>
       </main>

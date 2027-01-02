@@ -12,7 +12,7 @@ import {
 
 export interface MobileProps {
   lang: Lang;
-  theme: 'light' | 'dark';
+  renderedTheme: 'light' | 'dark';
   mobileTab: MobileTab;
   activeStudyId: string;
   showSecondary: boolean;
@@ -24,19 +24,20 @@ function renderOverview(lang: Lang, esc: (s: string) => string): string {
   const featured = RESEARCH[0];
   const scopeHtml = SCOPE_LEDGER.map(
     (item) => `
-      <div class="mob-scope-cell">
-        <span class="mob-scope-val">${esc(item.value)}</span>
-        <span class="mob-scope-lbl">${esc(item.label[lang])}</span>
+      <div>
+        <span class="mob-ledger-val">${esc(item.value)}</span>
+        <span class="mob-ledger-lbl">${esc(item.label[lang])}</span>
       </div>`
   ).join('');
 
   return `
     <section class="mob-hero">
+      <p class="mob-hero-kicker">${esc(UI.subtitle[lang])}</p>
       <h1>${esc(UI.tagline[lang])}</h1>
       <p>${esc(UI.bio[lang])}</p>
     </section>
 
-    <section class="mob-scope-grid">
+    <section class="mob-ledger-grid" aria-label="Scope summary">
       ${scopeHtml}
     </section>
 
@@ -46,9 +47,15 @@ function renderOverview(lang: Lang, esc: (s: string) => string): string {
         <span class="mob-meta">${esc(featured.shortMetric)}</span>
       </div>
       <h3 class="mob-study-title">${esc(featured.title[lang])}</h3>
-      <div class="exhibit-stage mob-stage" data-zoom-src="${esc(featured.image)}" data-zoom-cap="${esc(featured.imageCaption[lang])}">
-        <img src="${esc(featured.image)}" alt="${esc(featured.imageAlt[lang])}" loading="eager" />
-      </div>
+      <button
+        type="button"
+        class="exhibit-stage mob-stage"
+        data-zoom-src="${esc(featured.image)}"
+        data-zoom-cap="${esc(featured.imageCaption[lang])}"
+        data-zoom-study="${featured.id}"
+      >
+        <img src="${esc(featured.image)}" alt="${esc(featured.imageAlt[lang])}" fetchpriority="high" decoding="async" />
+      </button>
       <p class="mob-caption">${esc(UI.tapZoomHint[lang])}</p>
       <div class="mob-cta-stack">
         <button type="button" class="mob-action-btn primary" data-mob-tab="research">${esc(UI.headings.openAllResearch[lang])}</button>
@@ -58,7 +65,7 @@ function renderOverview(lang: Lang, esc: (s: string) => string): string {
   `;
 }
 
-function renderResearch(
+export function renderMobileStudyBody(
   lang: Lang,
   activeStudyId: string,
   showSecondary: boolean,
@@ -72,11 +79,6 @@ function renderResearch(
       ? st.secondaryCaption[lang]
       : st.imageCaption[lang];
 
-  const chipsHtml = RESEARCH.map(
-    (r) =>
-      `<button type="button" class="mob-study-tab ${r.id === st.id ? 'active' : ''}" data-study-tab="${r.id}">${esc(r.tab[lang])}</button>`
-  ).join('');
-
   const metricsHtml = st.metrics
     .map(
       (m) => `
@@ -89,8 +91,8 @@ function renderResearch(
 
   const switchHtml = hasSec
     ? `<div class="mob-fig-switch" role="group" aria-label="Figure view">
-        <button type="button" class="mob-fig-btn ${!showSecondary ? 'active' : ''}" data-fig-mode="primary">${esc(st.togglePrimaryLabel?.[lang] ?? 'Primary')}</button>
-        <button type="button" class="mob-fig-btn ${showSecondary ? 'active' : ''}" data-fig-mode="secondary">${esc(st.toggleSecondaryLabel?.[lang] ?? 'Audit')}</button>
+        <button type="button" class="mob-fig-btn ${!showSecondary ? 'active' : ''}" data-fig-mode="primary" aria-pressed="${!showSecondary}">${esc(st.togglePrimaryLabel?.[lang] ?? 'Primary')}</button>
+        <button type="button" class="mob-fig-btn ${showSecondary ? 'active' : ''}" data-fig-mode="secondary" aria-pressed="${showSecondary}">${esc(st.toggleSecondaryLabel?.[lang] ?? 'Audit')}</button>
       </div>`
     : '';
 
@@ -102,43 +104,74 @@ function renderResearch(
     .join('');
 
   return `
-    <div class="mob-section-top">
-      <h1 class="mob-page-title">${esc(UI.headings.research[lang])}</h1>
-      <p class="mob-section-note">${esc(UI.headings.researchNote[lang])}</p>
+    <span class="study-meta">${esc(st.period)}</span>
+    <h2 class="mob-study-title">${esc(st.title[lang])}</h2>
+
+    <div class="mob-metric-grid">${metricsHtml}</div>
+
+    ${switchHtml}
+    <figure class="exhibit-figure">
+      <button
+        type="button"
+        class="exhibit-stage mob-stage"
+        data-zoom-src="${esc(imgSrc)}"
+        data-zoom-cap="${esc(caption)}"
+        data-zoom-study="${st.id}"
+      >
+        <img src="${esc(imgSrc)}" alt="${esc(st.imageAlt[lang])}" fetchpriority="high" decoding="async" />
+      </button>
+      <figcaption class="mob-caption">${esc(caption)}</figcaption>
+    </figure>
+
+    <p class="mob-prose">${esc(st.summary[lang])}</p>
+    <div class="mob-status-line ${st.statusTone}">
+      <span class="status-dot ${st.statusTone}" aria-hidden="true"></span>
+      ${esc(st.status[lang])}
     </div>
 
-    <div class="mob-study-strip" role="tablist">
+    <div class="mob-link-list">${linksHtml}</div>
+  `;
+}
+
+function renderResearch(
+  lang: Lang,
+  activeStudyId: string,
+  showSecondary: boolean,
+  esc: (s: string) => string
+): string {
+  const idx = Math.max(0, RESEARCH.findIndex((r) => r.id === activeStudyId));
+  const st = RESEARCH[idx] ?? RESEARCH[0];
+
+  const chipsHtml = RESEARCH.map(
+    (r) =>
+      `<button type="button" role="tab" aria-selected="${r.id === st.id}" class="mob-study-tab ${r.id === st.id ? 'active' : ''}" data-study-tab="${r.id}">
+        <span class="status-dot ${r.statusTone}" aria-hidden="true"></span>
+        ${esc(r.tab[lang])}
+      </button>`
+  ).join('');
+
+  return `
+    <div class="mob-section-top">
+      <h1 class="mob-page-title">${esc(UI.headings.research[lang])}</h1>
+      <span class="mob-counter" id="mob-study-counter">${idx + 1} / ${RESEARCH.length}</span>
+    </div>
+
+    <div class="mob-study-rail" role="tablist" aria-label="Research monographs">
       ${chipsHtml}
     </div>
 
-    <article class="mob-study-body">
-      <span class="study-meta">${esc(st.period)}</span>
-      <h2 class="mob-study-title">${esc(st.title[lang])}</h2>
-
-      <div class="mob-metric-grid">${metricsHtml}</div>
-
-      ${switchHtml}
-      <figure class="exhibit-figure">
-        <div class="exhibit-stage mob-stage" data-zoom-src="${esc(imgSrc)}" data-zoom-cap="${esc(caption)}">
-          <img src="${esc(imgSrc)}" alt="${esc(st.imageAlt[lang])}" loading="eager" />
-        </div>
-        <figcaption class="mob-caption">${esc(caption)}</figcaption>
-      </figure>
-
-      <p class="mob-prose">${esc(st.summary[lang])}</p>
-      <div class="mob-status-line">${esc(st.status[lang])}</div>
-
-      <div class="mob-link-list">${linksHtml}</div>
+    <article class="mob-study-body" id="mob-study-body" role="tabpanel">
+      ${renderMobileStudyBody(lang, st.id, showSecondary, esc)}
     </article>
   `;
 }
 
-function renderSystems(
+export function renderMobileSystemsList(
   lang: Lang,
   openId: string | null,
   esc: (s: string) => string
 ): string {
-  const itemsHtml = SYSTEMS.map((sys) => {
+  return SYSTEMS.map((sys) => {
     const isOpen = openId === sys.id;
     const links = sys.links
       .map(
@@ -159,9 +192,15 @@ function renderSystems(
         ${
           isOpen
             ? `<div class="mob-sys-panel">
-                <div class="drawer-thumb ${sys.imageBg === 'dark' ? 'is-dark' : ''}" data-zoom-src="${esc(sys.image)}" data-zoom-cap="${esc(sys.name + ': ' + sys.domain[lang])}">
-                  <img src="${esc(sys.image)}" alt="${esc(sys.imageAlt[lang])}" loading="lazy" />
-                </div>
+                <button
+                  type="button"
+                  class="drawer-thumb ${sys.imageBg === 'dark' ? 'is-dark' : ''}"
+                  data-zoom-src="${esc(sys.image)}"
+                  data-zoom-cap="${esc(sys.name + ': ' + sys.domain[lang])}"
+                  data-zoom-bg="${sys.imageBg === 'dark' ? 'dark' : 'light'}"
+                >
+                  <img src="${esc(sys.image)}" alt="${esc(sys.imageAlt[lang])}" loading="lazy" decoding="async" />
+                </button>
                 <p class="mob-prose">${esc(sys.detail[lang])}</p>
                 <div class="drawer-stack">${esc(sys.stack)}</div>
                 <div class="mob-link-list">${links}</div>
@@ -170,12 +209,19 @@ function renderSystems(
         }
       </div>`;
   }).join('');
+}
 
+function renderSystems(
+  lang: Lang,
+  openId: string | null,
+  esc: (s: string) => string
+): string {
   return `
     <div class="mob-section-top">
       <h1 class="mob-page-title">${esc(UI.headings.systems[lang])}</h1>
+      <span class="mob-counter">${SYSTEMS.length}</span>
     </div>
-    <div class="mob-sys-list">${itemsHtml}</div>
+    <div class="mob-sys-list" id="mob-sys-list">${renderMobileSystemsList(lang, openId, esc)}</div>
   `;
 }
 
@@ -207,7 +253,9 @@ function renderInfo(lang: Lang, esc: (s: string) => string): string {
 
   return `
     <section class="mob-info-block">
-      <h1 class="mob-page-title">${esc(UI.headings.experience[lang])}</h1>
+      <div class="mob-section-top">
+        <h1 class="mob-page-title">${esc(UI.headings.experience[lang])}</h1>
+      </div>
       <div class="mob-exp-list">${expHtml}</div>
     </section>
 
@@ -222,14 +270,14 @@ function renderInfo(lang: Lang, esc: (s: string) => string): string {
     </section>
 
     <footer class="mob-footer">
-      <span>Muhammad Nizar · Depok, Indonesia</span>
+      <span>Muhammad Nizar, Depok</span>
       <span>${esc(UI.footer[lang])}</span>
     </footer>
   `;
 }
 
 export function renderMobile(p: MobileProps): string {
-  const { lang, theme, mobileTab, activeStudyId, showSecondary, mobileOpenSystemId, esc } = p;
+  const { lang, renderedTheme, mobileTab, activeStudyId, showSecondary, mobileOpenSystemId, esc } = p;
 
   let bodyHtml = '';
   if (mobileTab === 'overview') bodyHtml = renderOverview(lang, esc);
@@ -241,7 +289,7 @@ export function renderMobile(p: MobileProps): string {
     {
       id: 'overview',
       label: UI.nav.overview[lang],
-      icon: '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="6" height="6"/><rect x="11" y="3" width="6" height="6"/><rect x="3" y="11" width="6" height="6"/><rect x="11" y="11" width="6" height="6"/></svg>',
+      icon: '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="11" y="3" width="6" height="6" rx="1"/><rect x="3" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/></svg>',
     },
     {
       id: 'research',
@@ -251,7 +299,7 @@ export function renderMobile(p: MobileProps): string {
     {
       id: 'systems',
       label: UI.nav.systems[lang],
-      icon: '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="14" height="5"/><rect x="3" y="11" width="14" height="5"/></svg>',
+      icon: '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="14" height="5" rx="1"/><rect x="3" y="11" width="14" height="5" rx="1"/></svg>',
     },
     {
       id: 'info',
@@ -270,17 +318,19 @@ export function renderMobile(p: MobileProps): string {
     )
     .join('');
 
+  const themeNextLabel = renderedTheme === 'dark' ? UI.themeLight[lang] : UI.themeDark[lang];
+
   return `
     <div class="mob-shell">
       <header class="mob-header">
         <button type="button" class="mob-id" data-mob-tab="overview">
-          <img class="avatar mob-avatar" src="/img/avatar.webp" alt="Muhammad Nizar" width="28" height="28" />
-          <span class="mob-name">Muhammad Nizar</span>
+          <img class="avatar mob-avatar" src="/img/avatar.webp" alt="Muhammad Nizar" width="30" height="30" />
+          <span class="mob-name">${esc(UI.brand)}</span>
         </button>
         <div class="mob-utils">
           <button type="button" class="mob-util-btn ${lang === 'en' ? 'active' : ''}" data-lang="en">EN</button>
           <button type="button" class="mob-util-btn ${lang === 'id' ? 'active' : ''}" data-lang="id">ID</button>
-          <button type="button" class="mob-util-btn" id="theme-toggle">${theme === 'dark' ? 'light' : 'dark'}</button>
+          <button type="button" class="mob-util-btn" id="theme-toggle" aria-label="Switch color scheme">${esc(themeNextLabel)}</button>
         </div>
       </header>
 
