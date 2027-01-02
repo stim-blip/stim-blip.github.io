@@ -242,9 +242,13 @@ export function renderDesktop(p: DesktopProps): string {
 
       <main class="desk-main">
         <section class="desk-hero" id="overview">
-          <h1>${esc(UI.tagline[lang])}</h1>
-          <p class="desk-hero-bio">${esc(UI.bio[lang])}</p>
-          <div class="desk-ledger-bar">${ledgerCells}</div>
+          <div class="desk-hero-copy">
+            <h1>${esc(UI.tagline[lang])}</h1>
+            <p class="desk-hero-bio">${esc(UI.bio[lang])}</p>
+          </div>
+          <div class="desk-hero-ledger" aria-label="Research and systems scope">
+            ${ledgerCells}
+          </div>
         </section>
 
         <section class="desk-section" id="research">

@@ -84,24 +84,30 @@ button {
    ========================================================================== */
 
 .section-head {
-  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-bottom: 16px;
 }
 
 .section-head h2 {
-  margin: 0 0 6px;
+  margin: 0;
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 500;
   letter-spacing: -0.015em;
-  line-height: 1.22;
+  line-height: 1.2;
   color: var(--ink);
+  flex-shrink: 0;
 }
 
 .section-note {
   margin: 0;
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--muted);
-  max-width: 72ch;
+  max-width: 66ch;
 }
 
 .util-group {
@@ -429,7 +435,7 @@ button {
 
 .desk-shell {
   display: grid;
-  grid-template-columns: 252px minmax(0, 1fr);
+  grid-template-columns: 236px minmax(0, 1fr);
   min-height: 100dvh;
 }
 
@@ -439,7 +445,7 @@ button {
   height: 100dvh;
   background: var(--surface);
   border-right: 1px solid var(--line);
-  padding: 28px 22px;
+  padding: 24px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -522,47 +528,48 @@ button {
 
 .desk-main {
   width: 100%;
-  max-width: 1220px;
-  padding: 40px 48px 80px;
+  max-width: 1440px;
+  padding: 28px 36px 64px;
 }
 
-/* Desktop Editorial Hero (No SaaS 2x2 boxes — clean inline ledger strip) */
+/* Desktop 2-Column Hero — full horizontal balance, zero dead right space */
 .desk-hero {
-  padding-bottom: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
+  gap: 32px;
+  align-items: center;
+  padding-bottom: 24px;
   border-bottom: 1px solid var(--line-strong);
 }
 
-.desk-hero-kicker {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--accent);
-  margin: 0 0 10px;
+.desk-hero-copy {
+  min-width: 0;
 }
 
 .desk-hero h1 {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   font-family: var(--serif);
-  font-size: clamp(1.85rem, 1.45rem + 1.1vw, 2.45rem);
+  font-size: clamp(1.65rem, 1.25rem + 0.9vw, 2.2rem);
   font-weight: 500;
   line-height: 1.18;
   letter-spacing: -0.02em;
-  max-width: 30ch;
+  max-width: 34ch;
 }
 
 .desk-hero-bio {
-  margin: 0 0 26px;
-  font-size: 15.5px;
+  margin: 0;
+  font-size: 14.5px;
   color: var(--ink-soft);
-  max-width: 68ch;
-  line-height: 1.65;
+  max-width: 64ch;
+  line-height: 1.6;
 }
 
-.desk-ledger-bar {
+.desk-hero-ledger {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 22px;
+  padding: 14px 0 14px 24px;
+  border-left: 1px solid var(--line);
 }
 
 .desk-ledger-cell {
@@ -572,7 +579,7 @@ button {
 .desk-ledger-val {
   display: block;
   font-family: var(--mono);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 500;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -581,22 +588,22 @@ button {
 
 .desk-ledger-lbl {
   display: block;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
-  margin-top: 3px;
+  margin-top: 2px;
   line-height: 1.35;
 }
 
 /* Desktop Sections */
 .desk-section {
-  padding-top: 44px;
+  padding-top: 30px;
 }
 
 /* Desktop Research Master-Detail Workbench */
 .desk-workbench {
   display: grid;
-  grid-template-columns: 244px minmax(0, 1fr);
-  gap: 32px;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 28px;
   align-items: start;
 }
 
@@ -783,60 +790,60 @@ button {
   margin-top: 30px;
 }
 
-/* Narrow Laptop Tuning (1024px - 1240px): horizontal snap-scroll study strip so 6 studies NEVER squeeze */
+/* Narrow Laptop Tuning (1024px - 1240px): KEEP true 2-column workbench so chart stays visible above fold! */
 @media (max-width: 1240px) {
   .desk-shell {
-    grid-template-columns: 224px minmax(0, 1fr);
+    grid-template-columns: 204px minmax(0, 1fr);
   }
 
   .desk-rail {
-    padding: 24px 16px;
+    padding: 20px 14px;
   }
 
   .desk-name {
-    font-size: 16.5px;
+    font-size: 16px;
     white-space: nowrap;
   }
 
   .desk-main {
-    padding: 32px 28px 64px;
+    padding: 22px 24px 56px;
   }
 
-  .desk-bottom-split {
-    grid-template-columns: minmax(0, 1.2fr) 310px;
-    gap: 28px;
+  .desk-hero {
+    grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.85fr);
+    gap: 20px;
+    padding-bottom: 18px;
+  }
+
+  .desk-hero-ledger {
+    padding: 8px 0 8px 18px;
+    gap: 10px 14px;
   }
 
   .desk-workbench {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .desk-study-list {
-    flex-direction: row;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    scrollbar-width: thin;
+    grid-template-columns: 206px minmax(0, 1fr);
+    gap: 20px;
   }
 
   .desk-study-item {
-    flex: 0 0 186px;
-    scroll-snap-align: start;
-    border-left: 0;
-    border-bottom: 2px solid transparent;
-    border-right: 1px solid var(--line);
-    margin-bottom: -1px;
-    padding: 11px 12px;
+    padding: 10px 10px 10px 12px;
   }
 
-  .desk-study-item.active {
-    border-bottom-color: var(--accent);
+  .desk-study-item-name {
+    font-size: 13px;
+  }
+
+  .desk-study-item-stat {
+    font-size: 11.5px;
   }
 
   .desk-systems-split {
-    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 22px;
+  }
+
+  .desk-bottom-split {
+    grid-template-columns: minmax(0, 1.15fr) 300px;
     gap: 24px;
   }
 }
