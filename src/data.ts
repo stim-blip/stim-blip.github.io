@@ -77,15 +77,15 @@ export const UI = {
   headings: {
     research: { en: 'Quantitative Research', id: 'Riset Kuantitatif' },
     researchNote: {
-      en: '166 pre-registered hypotheses audited across 1.38 billion real bid-ask ticks (2016–2026). Full rejection logs kept alongside surviving models.',
-      id: '166 hipotesis teraudit pada 1,38 miliar tick bid-ask riil (2016–2026). Seluruh percobaan yang gagal dicatat bersama model yang lolos.',
+      en: '200+ pre-registered hypotheses audited across 1.38B real bid-ask ticks (2013–2026) and 21 years of emerging-market equities (2006–2026). Full rejection logs kept alongside surviving models.',
+      id: '200+ hipotesis teraudit pada 1,38 miliar tick bid-ask riil (2013–2026) dan 21 tahun ekuitas pasar berkembang (2006–2026). Seluruh percobaan yang gagal dicatat bersama model yang lolos.',
     },
     systems: { en: 'Open Source & Systems', id: 'Open Source & Sistem' },
     experience: { en: 'Background', id: 'Pengalaman' },
     stack: { en: 'Tools', id: 'Perangkat' },
     contact: { en: 'Links', id: 'Tautan' },
     featured: { en: 'Latest Study', id: 'Riset Terbaru' },
-    openAllResearch: { en: 'Inspect all 4 studies', id: 'Buka semua 4 riset' },
+    openAllResearch: { en: 'Inspect all 6 studies', id: 'Buka semua 6 riset' },
     openAllSystems: { en: 'Browse all 7 systems', id: 'Lihat semua 7 sistem' },
   },
   zoomHint: { en: 'Click figure to enlarge', id: 'Klik grafik untuk memperbesar' },
@@ -101,12 +101,93 @@ export const UI = {
 
 export const SCOPE_LEDGER: MetricPair[] = [
   { value: '1.38B', label: { en: 'Real bid-ask ticks audited', id: 'Tick bid-ask riil teraudit' } },
-  { value: '166', label: { en: 'Pre-registered hypotheses', id: 'Hipotesis teraudit' } },
-  { value: 'IDR 1,365T', label: { en: '38-province APBD audited', id: 'APBD 38 provinsi teraudit' } },
+  { value: '21 Yrs', label: { en: 'EM equity & multi-asset panel', id: 'Panel ekuitas & multi-aset' } },
+  { value: '7.64M', label: { en: 'SIRUP pkgs & 546-Pemda APBD', id: 'Paket SIRUP & APBD 546 Pemda' } },
   { value: '5.6 GB', label: { en: 'Target local RAM budget', id: 'Target RAM laptop lokal' } },
 ];
 
 export const RESEARCH: ResearchStudy[] = [
+  {
+    id: 'm1-cap',
+    tab: { en: 'Multi-Asset (M1-Cap)', id: 'Multi-Aset (M1-Cap)' },
+    shortMetric: '+2.04 SR · -10.0% DD',
+    title: {
+      en: 'M1-Cap: Capped-Drawdown Multi-Asset Systematic Futures/CFD Program',
+      id: 'M1-Cap: Program Multi-Aset Sistematis dengan Batas Drawdown -10%',
+    },
+    period: '2013–2026 · OPSEC-Redacted Institutional Tearsheet',
+    status: { en: 'Forward demo live (MT5)', id: 'Forward demo aktif (MT5)' },
+    metrics: [
+      { label: { en: 'Sharpe (2x cost)', id: 'Sharpe (2x biaya)' }, value: '+2.04 (+1.99)' },
+      { label: { en: 'CAGR / MaxDD', id: 'CAGR / MaxDD' }, value: '+25.9% / -10.0%' },
+      { label: { en: 'CSCV PBO', id: 'CSCV PBO' }, value: '10.2% (0% loss)' },
+      { label: { en: 'Block Perm p', id: 'Permutasi Blok' }, value: 'p = 0.0005' },
+    ],
+    image: '/img/m1-cap.webp',
+    imageAlt: {
+      en: 'M1-Cap 2013–2026 log-scale net equity curve and underwater drawdown versus S&P 500',
+      id: 'Kurva ekuitas log-scale dan drawdown M1-Cap 2013–2026 dibanding S&P 500',
+    },
+    imageCaption: {
+      en: 'Figure 1. 365-day net compounded wealth (Base=100) under 1x cost (+2.04 SR), 2x cost stress (+1.99), and full overnight carry stress (+1.60) vs. S&P 500 (+0.81, -24.3% DD). Selection locked <= 2023-12-31.',
+      id: 'Gambar 1. Ekuitas bersih 365 hari pada biaya 1x (+2,04 SR), stres biaya 2x (+1,99), dan stres swap penuh (+1,60) vs. S&P 500 (+0,81, DD -24,3%). Seleksi dikunci <= 2023-12-31.',
+    },
+    secondaryImage: '/img/m1-cap-pbo.webp',
+    secondaryCaption: {
+      en: 'Figure 4. Bailey et al. (2017) CSCV PBO (10.2%, 0.0% OOS loss; full N=375 grid: 27.4% carry / 35.8% net) and 2,000x 5-day block sign-flip permutation null (Obs +2.04 vs. Null P99 +0.73).',
+      id: 'Gambar 4. Audit CSCV PBO Bailey et al. (10,2%, 0,0% OOS rugi; grid penuh N=375: 27,4% carry / 35,8% net) serta uji permutasi blok 2.000x (Obs +2,04 vs. Null P99 +0,73).',
+    },
+    togglePrimaryLabel: { en: 'Equity & DD', id: 'Ekuitas & DD' },
+    toggleSecondaryLabel: { en: 'CSCV & Permutation', id: 'CSCV & Permutasi' },
+    summary: {
+      en: 'Capped-risk multi-asset systematic sleeve combining cross-asset trend, defensive overlays, and nonlinear drawdown braking inside a -10.0% static ceiling (Calmar 2.60, 0.00e+00 causal truncation verified). Stress-tested under 2x execution friction, full overnight financing carry (+1.60 SR), discrete real-lot quantization, and anytime-valid Wang–Wang–Ziegel e-process live monitoring on MetaTrader 5.',
+      id: 'Program sistematis multi-aset dengan batas drawdown statis -10,0% (Calmar 2,60, lolos uji kausalitas 0,00e+00). Diuji stres pada gesekan eksekusi 2x, beban swap penuh (+1,60 SR), kuantisasi lot riil diskret, serta pengawasan live anytime-valid e-backtesting di MetaTrader 5.',
+    },
+    links: [
+      { label: { en: 'GitHub Profile', id: 'Profil GitHub' }, url: 'https://github.com/stim-blip' },
+    ],
+  },
+  {
+    id: 'e1-def',
+    tab: { en: 'EM Equities (E1-Def)', id: 'Ekuitas IDX (E1-Def)' },
+    shortMetric: '+1.48 SR · 0.0% PBO',
+    title: {
+      en: 'E1-Def: 21-Year Defensive Emerging-Market Equity Allocation (IDX & 5 Asian Markets)',
+      id: 'E1-Def: Alokasi Ekuitas Pasar Berkembang 21 Tahun (BEI & 5 Pasar Asia)',
+    },
+    period: '2006–2026 · Monograph No. 4 (5/5 Gates PASS)',
+    status: { en: '5/5 gates cleared · 21/21 positive years', id: 'Lolos 5/5 Gate · 21/21 tahun positif' },
+    metrics: [
+      { label: { en: '21Y Sharpe (2x)', id: 'Sharpe 21T (2x)' }, value: '+1.48 (+1.39)' },
+      { label: { en: 'CAGR (IDR / USD)', id: 'CAGR (IDR / USD)' }, value: '+12.9% / +9.4%' },
+      { label: { en: 'MaxDD vs. IHSG', id: 'MaxDD vs. IHSG' }, value: '-11.5% vs -61%' },
+      { label: { en: 'CSCV PBO', id: 'CSCV PBO' }, value: '0.0% PASS' },
+    ],
+    image: '/img/e1-def.webp',
+    imageAlt: {
+      en: 'E1-Def 21-year cumulative wealth in IDR and unhedged USD versus IHSG benchmark',
+      id: 'Kurva ekuitas 21 tahun E1-Def dalam IDR dan USD dibanding IHSG',
+    },
+    imageCaption: {
+      en: 'Figure 1. 21-year net wealth (60 bps round-trip + ARB limit-down lock) in local IDR (+12.9% CAGR) and unhedged USD (+9.4%) vs. IHSG (-61% MaxDD) across GFC 2008, COVID-19, and the 2024–2026 IDX bear market (+19.5% net).',
+      id: 'Gambar 1. Ekuitas bersih 21 tahun (biaya 60 bps + kunci ARB) dalam IDR (+12,9% CAGR) dan USD (+9,4%) vs. IHSG (MaxDD -61%) melewati GFC 2008, COVID-19, dan bear market BEI 2024–2026 (+19,5%).',
+    },
+    secondaryImage: '/img/e1-def-asia.webp',
+    secondaryCaption: {
+      en: 'Figure 6. Zero-tuning transfer across 5 Asian equity markets (Indonesia, Malaysia, Thailand, Singapore, India, 2016–2026) and 3-year fat-tail Monte Carlo with 30% Sharpe haircut (98.2% P>0, median DD -10.4%).',
+      id: 'Gambar 6. Transfer nol-tuning di 5 pasar saham Asia (Indonesia, Malaysia, Thailand, Singapura, India, 2016–2026) serta Monte Carlo 3 tahun dengan haircut Sharpe 30% (98,2% positif, median DD -10,4%).',
+    },
+    togglePrimaryLabel: { en: '21Y IDR/USD equity', id: 'Ekuitas 21T IDR/USD' },
+    toggleSecondaryLabel: { en: '5 Asian markets & MC', id: '5 Pasar Asia & MC' },
+    summary: {
+      en: 'Models Indonesian equities across 21 years (2006–2026) with explicit 60 bps round-trip friction, auto-rejection limit-down (ARB) liquidity locks, synthetic 5%/yr delisting shocks (SR +1.33), and a global liquidity regime brake that cuts MaxDD across all 5 tested Asian markets without re-tuning. Clears all 5 overfitting gates at 0.0% CSCV PBO, +1.47 Sharpe at +1-day execution delay, and 21/21 positive calendar years.',
+      id: 'Memodelkan ekuitas BEI selama 21 tahun (2006–2026) dengan biaya 60 bps pulang-pergi, simulasi kunci likuiditas ARB, uji stres delisting sintetis 5%/thn (SR +1,33), serta rem rezim likuiditas global yang memangkas MaxDD di 5/5 pasar Asia tanpa tuning ulang. Lolos 5/5 gate audit (CSCV PBO 0,0%, tunda +1 hari SR +1,47, 21/21 tahun positif).',
+    },
+    links: [
+      { label: { en: 'Free 2-Page Excerpt (PDF)', id: 'Sampel 2 Hal (PDF)' }, url: '/docs/E1_Free_Sample_2Pages.pdf' },
+      { label: { en: 'GitHub Profile', id: 'Profil GitHub' }, url: 'https://github.com/stim-blip' },
+    ],
+  },
   {
     id: 'mabc',
     tab: { en: 'Multi-Asset (MABC)', id: 'Multi-Aset (MABC)' },
@@ -271,18 +352,18 @@ export const RESEARCH: ResearchStudy[] = [
 export const SYSTEMS: SystemItem[] = [
   {
     id: 'civicmetric',
-    name: 'CivicMetric v0.4.0',
-    domain: { en: 'Python library & MCP server', id: 'Library Python & server MCP' },
+    name: 'CivicMetric v0.5.0',
+    domain: { en: 'Python library & data-backed MCP', id: 'Library Python & MCP berbasis data' },
     summary: {
-      en: 'Zero-dependency public fiscal audit toolkit on PyPI.',
-      id: 'Toolkit audit fiskal publik tanpa dependensi di PyPI.',
+      en: 'Zero-dependency public fiscal & procurement statistical toolkit (10 MCP tools).',
+      id: 'Toolkit statistik audit fiskal & pengadaan zero-dependency (10 tool MCP).',
     },
     detail: {
-      en: 'Published Python library, CLI, and stdio JSON-RPC 2.0 MCP server with zero third-party runtime dependencies. Implements Benford Law and HHI procurement checks, bid-rotation screening, Panel DiD with parallel-trends diagnostics, and conflict-of-interest graph screening.',
-      id: 'Library Python, CLI, dan server MCP stdio JSON-RPC 2.0 tanpa dependensi pihak ketiga di PyPI. Mencakup cek Benford dan HHI pengadaan, deteksi rotasi tender, Panel DiD dengan uji parallel-trends, serta skrining graf benturan kepentingan.',
+      en: 'Zero-dependency Python library, CLI, and 10-tool stdio JSON-RPC 2.0 MCP server. v0.5.0 replaces heuristic thresholds with Benjamini–Hochberg FDR, exact power-law & non-round binomial bunching tests, log-scale outliers, method-split Benford checks, Placebo-in-Time Panel DiD, SIRUP/BPK adapters, and a compact SQLite hub query layer.',
+      id: 'Library Python zero-dependency, CLI, dan server MCP JSON-RPC 2.0 (10 tool). v0.5.0 mengganti aturan heuristik dengan BH-FDR, uji binomial bunching ber-kontrol power-law & angka bulat, outlier log-scale, Benford per metode, Placebo-in-Time DiD, adapter SIRUP/BPK, serta indeks query SQLite.',
     },
-    metric: '48/48 tests',
-    stack: 'Python, CLI, MCP, Panel DiD, PyPI',
+    metric: '56/56 tests · 10 MCP',
+    stack: 'Python, SQLite, MCP, BH-FDR, PyPI',
     image: '/img/civicweb.webp',
     imageAlt: { en: 'CivicMetric terminal audit interface', id: 'Tampilan audit terminal CivicMetric' },
     imageBg: 'dark',
@@ -294,20 +375,23 @@ export const SYSTEMS: SystemItem[] = [
   },
   {
     id: 'apbd-audit',
-    name: 'Indonesia APBD Audit',
-    domain: { en: 'Public finance data pipeline', id: 'Pipeline data keuangan publik' },
+    name: 'Indonesia APBD & SIRUP Audit v2',
+    domain: { en: 'Empirical public-finance audit', id: 'Audit empiris keuangan publik' },
     summary: {
-      en: 'Reproducible budget audit across all 38 Indonesian provinces (2023–2024).',
-      id: 'Audit anggaran 38 provinsi Indonesia yang dapat direproduksi penuh (2023–2024).',
+      en: '7.64M procurement packages (Rp1,998T), 546 Pemda (2019–2025), and 3,022 BPK opinions.',
+      id: '7,64 juta paket SIRUP (Rp1.998T), 546 Pemda (2019–2025), dan 3.022 opini BPK.',
     },
     detail: {
-      en: 'Processed 76 official Ministry of Finance (DJPK) budget and realization datasets totaling IDR 1,365.10 trillion. Runs completely offline and pairs with a client-side browser calculator.',
-      id: 'Memproses 76 berkas resmi DJPK Kemenkeu senilai Rp1.365,10 triliun untuk seluruh 38 provinsi. Pipeline berjalan offline penuh dan terhubung dengan kalkulator browser client-side.',
+      en: 'Nationwide empirical audit documenting a -98.1% (53.8x) procurement cliff past Indonesia’s Rp200M direct-contracting limit (14.68x bunching in Pengadaan Langsung vs. 1.45–1.54x placebo cutoffs), a 7-year structural drop in capital spend (19.7% to 11.1%) with 38.7–42.2% Q4 cash surges, and BH-FDR validation against BPK RI opinions confirming Goodhart’s Law (absorption p = 0.342).',
+      id: 'Audit nasional yang menemukan tebing pengadaan -98,1% (53,8x) tepat melewati batas Rp200 jt Perpres (bunching 14,68x di Pengadaan Langsung vs. 1,45–1,54x ambang placebo), penurunan struktural Belanja Modal 7 tahun (19,7% ke 11,1%) dengan lonjakan Q4 38,7–42,2%, serta validasi BH-FDR terhadap opini BPK yang membuktikan Goodhart’s Law (serapan p = 0,342).',
     },
-    metric: 'IDR 1,365T',
-    stack: 'Python, Open Data, CivicMetric',
-    image: '/img/apbd.webp',
-    imageAlt: { en: 'Indonesia 38-province APBD audit summary', id: 'Ringkasan audit APBD 38 provinsi Indonesia' },
+    metric: '7.64M pkgs · 546 Pemda',
+    stack: 'Python, DJPK, SIRUP, BPK IHPS, SQLite',
+    image: '/img/apbd-v2-sirup.webp',
+    imageAlt: {
+      en: 'Rp200M direct-contracting procurement cliff across 7.64 million SIRUP packages',
+      id: 'Tebing pagu Rp200 juta pada 7,64 juta paket pengadaan SIRUP Indonesia',
+    },
     imageBg: 'light',
     links: [
       { label: { en: 'GitHub', id: 'GitHub' }, url: 'https://github.com/stim-blip/indonesia-apbd-audit' },
@@ -430,8 +514,8 @@ export const EXPERIENCE: ExpItem[] = [
     org: 'Independent Research & Engineering',
     role: { en: 'Quantitative Researcher & Software Developer', id: 'Peneliti Kuantitatif & Pengembang Software' },
     detail: {
-      en: 'Built a Rust/Numba tick simulation stack (1.38B real bid-ask ticks across Gold, Crypto, and G10 FX), published the Hard to Fool research monograph trilogy, shipped CivicMetric v0.4.0 to PyPI, and built offline-first Android/Linux tools.',
-      id: 'Membangun engine simulasi tick Rust/Numba (1,38 miliar tick riil di Emas, Kripto, dan G10 FX), merilis trilogi riset Hard to Fool, merilis CivicMetric v0.4.0 di PyPI, serta membangun aplikasi Android/Linux offline-first.',
+      en: 'Built a Rust/Numba tick simulation stack (1.38B real bid-ask ticks across Gold, Crypto, and G10 FX plus 21-year emerging-market equities), authored four Hard to Fool research monographs, shipped CivicMetric v0.5.0 with a 7.64M-package procurement & 546-Pemda fiscal hub, and built offline-first Android/Linux tools.',
+      id: 'Membangun engine simulasi tick Rust/Numba (1,38 miliar tick riil di Emas, Kripto, dan G10 FX plus 21 tahun ekuitas pasar berkembang), menulis empat monograf riset Hard to Fool, mengembangkan CivicMetric v0.5.0 dengan hub audit 7,64 juta paket SIRUP & 546 Pemda, serta membangun aplikasi Android/Linux offline-first.',
     },
   },
   {
@@ -474,6 +558,7 @@ export const STACK_GROUPS = [
 export const ELSEWHERE = [
   { label: 'GitHub', handle: 'github.com/stim-blip', url: 'https://github.com/stim-blip' },
   { label: 'LinkedIn', handle: 'linkedin.com/in/muhammad-nizar-dev', url: 'https://www.linkedin.com/in/muhammad-nizar-dev/' },
+  { label: 'X', handle: '@MuhammadNlzar', url: 'https://x.com/MuhammadNlzar' },
   { label: 'Gumroad', handle: 'pribonezz.gumroad.com', url: 'https://pribonezz.gumroad.com' },
   { label: 'PyPI', handle: 'pypi.org/project/civicmetric', url: 'https://pypi.org/project/civicmetric/' },
   { label: 'Email', handle: 'pribonezzprisai@gmail.com', url: 'mailto:pribonezzprisai@gmail.com' },

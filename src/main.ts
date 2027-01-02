@@ -7,7 +7,7 @@ const app = document.querySelector<HTMLDivElement>('#app')!;
 const desktopMq = window.matchMedia('(min-width: 1024px)');
 
 let lang: Lang = 'en';
-let activeStudyId = 'mabc';
+let activeStudyId = 'm1-cap';
 let showSecondary = false;
 let activeSystemId = 'civicmetric';
 let mobileTab: MobileTab = 'overview';
@@ -91,7 +91,7 @@ function bindEvents() {
 
   document.querySelectorAll<HTMLButtonElement>('[data-study-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      activeStudyId = btn.dataset.studyTab || 'mabc';
+      activeStudyId = btn.dataset.studyTab || 'm1-cap';
       showSecondary = false;
       render();
     });
