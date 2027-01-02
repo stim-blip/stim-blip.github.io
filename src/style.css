@@ -235,8 +235,6 @@ button {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9.5;
-  object-fit: contain;
 }
 
 .exhibit-bar {
@@ -528,15 +526,14 @@ button {
 
 .desk-main {
   width: 100%;
-  max-width: 1440px;
   padding: 28px 36px 64px;
 }
 
 /* Desktop 2-Column Hero — full horizontal balance, zero dead right space */
 .desk-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
-  gap: 32px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.85fr);
+  gap: 36px;
   align-items: center;
   padding-bottom: 24px;
   border-bottom: 1px solid var(--line-strong);
@@ -549,19 +546,19 @@ button {
 .desk-hero h1 {
   margin: 0 0 10px;
   font-family: var(--serif);
-  font-size: clamp(1.65rem, 1.25rem + 0.9vw, 2.2rem);
+  font-size: clamp(1.7rem, 1.3rem + 0.95vw, 2.35rem);
   font-weight: 500;
   line-height: 1.18;
   letter-spacing: -0.02em;
-  max-width: 34ch;
+  max-width: 36ch;
 }
 
 .desk-hero-bio {
   margin: 0;
   font-size: 14.5px;
   color: var(--ink-soft);
-  max-width: 64ch;
-  line-height: 1.6;
+  max-width: 72ch;
+  line-height: 1.62;
 }
 
 .desk-hero-ledger {
@@ -608,6 +605,8 @@ button {
 }
 
 .desk-study-list {
+  position: sticky;
+  top: 24px;
   display: flex;
   flex-direction: column;
   border-top: 1px solid var(--line-strong);
@@ -664,10 +663,64 @@ button {
   min-width: 0;
 }
 
+.study-body-split {
+  display: block;
+}
+
+/* Full HD / Wide Desktop (>= 1540px): place chart + summary side-by-side — zero dead vertical or right space */
+@media (min-width: 1540px) {
+  .desk-main {
+    padding: 30px 44px 72px;
+  }
+
+  .desk-workbench {
+    grid-template-columns: 248px minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .study-body-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.72fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .study-body-split .exhibit-figure {
+    margin-bottom: 0;
+  }
+
+  .study-notes {
+    border-left: 1px solid var(--line);
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .study-notes .study-summary {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.66;
+  }
+
+  .study-notes .study-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .study-notes .study-status {
+    margin-left: 0;
+    padding-top: 4px;
+  }
+}
+
 /* Desktop Systems Split Index + Live Inspector */
 .desk-systems-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 420px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(420px, 0.85fr);
   gap: 32px;
   align-items: start;
 }
@@ -781,7 +834,7 @@ button {
 /* Desktop 2-column Bottom Band */
 .desk-bottom-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) 360px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(360px, 0.8fr);
   gap: 44px;
   align-items: start;
 }

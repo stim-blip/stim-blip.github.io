@@ -64,31 +64,35 @@ export function renderDesktopStudyCanvas(
 
     <div class="metric-strip">${studyMetricsHtml}</div>
 
-    <figure class="exhibit-figure">
-      <button
-        type="button"
-        class="exhibit-stage"
-        data-zoom-src="${esc(imgSrc)}"
-        data-zoom-cap="${esc(caption)}"
-        data-zoom-study="${st.id}"
-        title="${esc(UI.zoomHint[lang])}"
-      >
-        <img src="${esc(imgSrc)}" alt="${esc(st.imageAlt[lang])}" fetchpriority="high" decoding="async" />
-      </button>
-      <figcaption class="exhibit-bar">
-        <span class="exhibit-caption">${esc(caption)}</span>
-        ${figSwitchHtml}
-      </figcaption>
-    </figure>
+    <div class="study-body-split">
+      <figure class="exhibit-figure">
+        <button
+          type="button"
+          class="exhibit-stage"
+          data-zoom-src="${esc(imgSrc)}"
+          data-zoom-cap="${esc(caption)}"
+          data-zoom-study="${st.id}"
+          title="${esc(UI.zoomHint[lang])}"
+        >
+          <img src="${esc(imgSrc)}" alt="${esc(st.imageAlt[lang])}" fetchpriority="high" decoding="async" />
+        </button>
+        <figcaption class="exhibit-bar">
+          <span class="exhibit-caption">${esc(caption)}</span>
+          ${figSwitchHtml}
+        </figcaption>
+      </figure>
 
-    <p class="study-summary">${esc(st.summary[lang])}</p>
+      <div class="study-notes">
+        <p class="study-summary">${esc(st.summary[lang])}</p>
 
-    <div class="study-links">
-      ${studyLinksHtml}
-      <span class="study-status ${st.statusTone}">
-        <span class="status-dot ${st.statusTone}" aria-hidden="true"></span>
-        ${esc(st.status[lang])}
-      </span>
+        <div class="study-links">
+          ${studyLinksHtml}
+          <span class="study-status ${st.statusTone}">
+            <span class="status-dot ${st.statusTone}" aria-hidden="true"></span>
+            ${esc(st.status[lang])}
+          </span>
+        </div>
+      </div>
     </div>
   `;
 }
